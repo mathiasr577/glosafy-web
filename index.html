@@ -323,6 +323,11 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .foot a:hover { color: var(--cobalt); }
 .foot h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--s3); }
 .foot-legal a { color: inherit; }
+.who-av { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; letter-spacing: .02em; color: var(--cobalt); background: rgba(234, 241, 251, .9); border: 1px solid var(--rule); margin-bottom: var(--s4); }
+.who-av .ico { width: 26px; height: 26px; }
+.who-rol { margin-top: 4px; font-size: 14.5px; font-weight: 600; color: var(--cobalt); }
+.who-txt { margin-top: var(--s3); color: var(--muted); }
+
 .foot-legal { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--rule-ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); font-size: 14px; color: var(--faint); }
 
 /* Modal */
@@ -871,6 +876,36 @@ html.has-cursor input[type="text"], html.has-cursor input[type="email"], html.ha
   </div>
 </section>
 
+<section class="sec" id="nosotros" aria-labelledby="nos-t">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="lbl">Quiénes somos</p>
+      <h2 id="nos-t">Dos socios y un sistema hecho para las glosas en Colombia</h2>
+      <p>Glosafy nace en 2026 para que las clínicas no pierdan dinero en glosas que tenían cómo defender. Somos una empresa nueva: por eso empezamos con un diagnóstico gratis y cobramos solo sobre lo que se recupera.</p>
+    </div>
+    <div class="trio">
+      <div class="col" data-reveal>
+        <span class="who-av" aria-hidden="true">MR</span>
+        <h3>Mathías Romero Soto</h3>
+        <p class="who-rol">Cofundador · Comercial y finanzas</p>
+        <p class="who-txt">Acompaña a cada clínica: el diagnóstico, el contrato, el seguimiento de los casos y el cobro.</p>
+      </div>
+      <div class="col" data-reveal style="--d:1">
+        <span class="who-av" aria-hidden="true">JC</span>
+        <h3>Juan Felipe Castillo Díaz</h3>
+        <p class="who-rol">Cofundador · Tecnología</p>
+        <p class="who-txt">Diseñó y construye el sistema que lee cada glosa, la cruza con la historia clínica y arma la respuesta.</p>
+      </div>
+      <div class="col" data-reveal style="--d:2">
+        <span class="who-av" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span>
+        <h3>Médico auditor</h3>
+        <p class="who-rol">Auditoría médica</p>
+        <p class="who-txt">Las glosas de pertinencia las revisa y firma un médico auditor con ReTHUS vigente, bajo acuerdo de confidencialidad con Glosafy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="contacto" aria-labelledby="ct-t">
   <div class="wrap contact">
     <div data-reveal>
@@ -916,7 +951,7 @@ html.has-cursor input[type="text"], html.has-cursor input[type="email"], html.ha
       </div>
       <div>
         <h3>Glosafy</h3>
-        <ul><li><a href="#modulos">Módulos</a></li><li><a href="#como">Cómo trabajamos</a></li><li><a href="#casos">Casos</a></li><li><a href="#transparencia">Transparencia</a></li><li><a href="#calculadora">Calculadora</a></li></ul>
+        <ul><li><a href="#modulos">Módulos</a></li><li><a href="#como">Cómo trabajamos</a></li><li><a href="#casos">Casos</a></li><li><a href="#transparencia">Transparencia</a></li><li><a href="#calculadora">Calculadora</a></li><li><a href="#nosotros">Quiénes somos</a></li></ul>
       </div>
       <div>
         <h3>Contacto</h3>

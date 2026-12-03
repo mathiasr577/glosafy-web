@@ -323,6 +323,11 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .foot a:hover { color: var(--cobalt); }
 .foot h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--s3); }
 .foot-legal a { color: inherit; }
+.who-av { width: 56px; height: 56px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 19px; letter-spacing: .02em; color: var(--cobalt); background: rgba(234, 241, 251, .9); border: 1px solid var(--rule); margin-bottom: var(--s4); }
+.who-av .ico { width: 26px; height: 26px; }
+.who-rol { margin-top: 4px; font-size: 14.5px; font-weight: 600; color: var(--cobalt); }
+.who-txt { margin-top: var(--s3); color: var(--muted); }
+
 .foot-legal { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--rule-ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); font-size: 14px; color: var(--faint); }
 
 /* Modal */
@@ -871,6 +876,36 @@ html.has-cursor input[type="text"], html.has-cursor input[type="email"], html.ha
   </div>
 </section>
 
+<section class="sec" id="nosotros" aria-labelledby="nos-t">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="lbl">About us</p>
+      <h2 id="nos-t">Two partners and a system built for claim denials in Colombia</h2>
+      <p>Glosafy was founded in 2026 so that clinics stop losing money on denials they could have defended. We are a new company, which is why we start with a free assessment and only charge on what is recovered.</p>
+    </div>
+    <div class="trio">
+      <div class="col" data-reveal>
+        <span class="who-av" aria-hidden="true">MR</span>
+        <h3>Mathías Romero Soto</h3>
+        <p class="who-rol">Co-founder · Sales and finance</p>
+        <p class="who-txt">Works with each clinic: the assessment, the contract, case follow-up and billing.</p>
+      </div>
+      <div class="col" data-reveal style="--d:1">
+        <span class="who-av" aria-hidden="true">JC</span>
+        <h3>Juan Felipe Castillo Díaz</h3>
+        <p class="who-rol">Co-founder · Technology</p>
+        <p class="who-txt">Designed and builds the system that reads each denial, checks it against the medical record and drafts the response.</p>
+      </div>
+      <div class="col" data-reveal style="--d:2">
+        <span class="who-av" aria-hidden="true"><svg class="ico"><use href="#i-shield"/></svg></span>
+        <h3>Medical auditor</h3>
+        <p class="who-rol">Medical auditing</p>
+        <p class="who-txt">Medical-necessity denials are reviewed and signed by a medical auditor with an active ReTHUS registration, under a confidentiality agreement with Glosafy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="contacto" aria-labelledby="ct-t">
   <div class="wrap contact">
     <div data-reveal>
@@ -916,7 +951,7 @@ html.has-cursor input[type="text"], html.has-cursor input[type="email"], html.ha
       </div>
       <div>
         <h3>Glosafy</h3>
-        <ul><li><a href="#modulos">Modules</a></li><li><a href="#como">How we work</a></li><li><a href="#casos">Cases</a></li><li><a href="#transparencia">Transparency</a></li><li><a href="#calculadora">Calculator</a></li></ul>
+        <ul><li><a href="#modulos">Modules</a></li><li><a href="#como">How we work</a></li><li><a href="#casos">Cases</a></li><li><a href="#transparencia">Transparency</a></li><li><a href="#calculadora">Calculator</a></li><li><a href="#nosotros">About us</a></li></ul>
       </div>
       <div>
         <h3>Contact</h3>
