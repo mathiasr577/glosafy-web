@@ -1,179 +1,1405 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Glosafy · Recuperación y prevención de glosas para IPS</title>
-<meta name="description" content="Glosafy ayuda a clínicas y hospitales de Colombia a defender sus glosas a tiempo y con prueba exacta, y a evitar las que nacen de errores en la factura. Inteligencia artificial con revisión de médico auditor.">
-<meta property="og:title" content="Glosafy · Recupere la plata que las EPS le glosan">
-<meta property="og:description" content="Auditoría de glosas con inteligencia artificial y médico auditor para IPS en Colombia.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://glosafy.com/">
-<meta property="og:locale" content="es_CO">
+<meta name="description" content="Glosafy cruza cada glosa con la historia clínica tal como quedó escrita, halla el registro original que la desmiente y le entrega a facturación la respuesta con la prueba exacta. Nunca altera la historia clínica. Solo cobramos sobre lo que se recupera.">
+<meta name="theme-color" content="#FAFBFD">
 <link rel="canonical" href="https://glosafy.com/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="alternate" hreflang="es-CO" href="https://glosafy.com/">
+<link rel="alternate" hreflang="en" href="https://glosafy.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://glosafy.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://glosafy.com/img/defensa.jpg">
+<meta property="og:title" content="Glosafy · Recupere lo que las EPS le glosan">
+<meta property="og:description" content="Auditoría de cuentas médicas para IPS de Colombia: filtro antes de radicar, defensa de glosas cruzada con la historia clínica y diagnóstico gratis.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F52BA'/%3E%3Cpath d='M20 18h17l9 9v19a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M25 35l5 5 10-11' fill='none' stroke='%2310B981' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ground: #FAFBFD;
+  --ground-2: #F0F4F8;
+  --surface: #FFFFFF;
+  --ink: #1E293B;
+  --muted: #475569;
+  --faint: #5B6B80;
+  --cobalt: #0F52BA;
+  --cobalt-ink: #0B3F91;
+  --cobalt-tint: #EAF1FB;
+  --green: #10B981;
+  --green-ink: #047857;
+  --green-tint: #E7F7F0;
+  --amber-ink: #92400E;
+  --amber-tint: #FDF1E3;
+  --red-ink: #B42318;
+  --red-tint: #FDECEA;
+  --rule: rgba(15, 83, 186, .15);
+  --rule-ink: rgba(30, 41, 59, .10);
+  --font: system-ui, -apple-system, "Inter", "Segoe UI", sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --r1: 6px; --r2: 10px; --r3: 16px; --r4: 22px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --shadow-1: 0 1px 2px rgba(15, 35, 70, .06), 0 6px 16px -6px rgba(15, 35, 70, .10);
+  --shadow-card: 0 2px 4px rgba(15, 35, 70, .05), 0 30px 60px -20px rgba(15, 35, 70, .28);
+  --wrap: 1180px;
+  --cw: 340px;
+  --ch: 430px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--cobalt); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; line-height: 1.08; font-weight: 750; }
+h1 { font-size: clamp(38px, 5vw, 62px); letter-spacing: -.035em; }
+h2 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -.03em; }
+h3 { font-size: 20px; line-height: 1.25; letter-spacing: -.01em; font-weight: 700; }
+p { text-wrap: pretty; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2.5px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: var(--s4); top: -60px; z-index: 300; background: var(--ink); color: #fff; padding: var(--s2) var(--s4); border-radius: var(--r1); }
+.skip:focus { top: var(--s4); }
+.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+
+/* Textura de papel clínico */
+.grain { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .18 0 0 0 0 .3 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+header, main, footer { position: relative; z-index: 1; }
+
+/* Etiquetas */
+.lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cobalt-ink); border: 1px solid var(--rule); background: rgba(234, 241, 251, .7); border-radius: 999px; padding: 4px 10px; line-height: 1.3; }
+.lbl.is-green { color: var(--green-ink); border-color: rgba(4, 120, 87, .22); background: var(--green-tint); }
+.lbl.is-amber { color: var(--amber-ink); border-color: rgba(146, 64, 14, .22); background: var(--amber-tint); }
+.lbl.is-plain { color: var(--muted); border-color: var(--rule-ink); background: var(--surface); }
+
+/* Botones */
+.btn { --bg: var(--surface); display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 650 16px/1 var(--font); text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn-primary { background: var(--cobalt); color: #fff; }
+.btn-primary:hover { background: var(--cobalt-ink); }
+.btn-ghost { background: transparent; color: var(--cobalt-ink); border-color: var(--rule); }
+.btn-ghost:hover { border-color: var(--cobalt); background: var(--cobalt-tint); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.ico { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Navegación */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(250, 251, 253, .985); border-bottom: 1px solid transparent; transition: border-color .25s var(--ease); }
+.nav.is-scrolled { border-bottom-color: var(--rule); }
+.nav-in { display: flex; align-items: center; gap: var(--s6); height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 780; font-size: 21px; letter-spacing: -.03em; }
+.brand svg { width: 32px; height: 32px; }
+.nav-links { display: flex; gap: var(--s5); margin-left: auto; list-style: none; padding: 0; }
+.nav-links a { color: var(--muted); text-decoration: none; font-weight: 550; font-size: 15.5px; padding: 6px 2px; transition: color .2s; }
+.nav-links a:hover { color: var(--cobalt); }
+.nav .btn { min-height: 42px; padding: 0 18px; font-size: 15px; }
+.lang-sw { margin-left: 14px; font-weight: 700; font-size: 14px; letter-spacing: .04em; color: var(--muted); text-decoration: none; border: 1px solid rgba(15,82,186,.25); border-radius: 999px; padding: 6px 12px; }
+.lang-sw:hover { color: var(--cobalt); border-color: var(--cobalt); }
+.menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
+
+/* Hero */
+.hero { padding-top: var(--s6); overflow: hidden; }
+.hero-head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s7); align-items: end; }
+.hero-head h1 { margin-top: var(--s4); max-width: 17ch; }
+.hero-side { padding-bottom: 6px; }
+.hero-side .lead { font-size: 19px; color: var(--muted); max-width: 46ch; }
+.cta-row { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s5); }
+
+.shelf { margin-top: var(--s6); }
+.tabs { display: flex; gap: var(--s2); justify-content: center; flex-wrap: wrap; padding: 0 20px; }
+.tab { font: 600 14px/1 var(--font); color: var(--muted); background: var(--surface); border: 1px solid var(--rule-ink); border-radius: 999px; padding: 10px 16px; cursor: pointer; transition: color .2s, border-color .2s, background-color .2s; white-space: nowrap; }
+.tab:hover { color: var(--cobalt); border-color: var(--rule); }
+.tab[aria-selected="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+
+.stage { position: relative; height: calc(var(--ch) + 120px); margin-top: var(--s4); perspective: 2000px; perspective-origin: 50% 42%; touch-action: pan-y; -webkit-user-select: none; user-select: none; outline: none; }
+.stage::after { content: ""; position: absolute; left: 50%; bottom: 34px; width: min(1100px, 92%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, var(--rule) 15%, var(--rule) 85%, transparent); }
+.track { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* Sin JavaScript: una fila desplazable */
+html:not(.js) .stage { height: auto; perspective: none; }
+html:not(.js) .stage::after { display: none; }
+html:not(.js) .track { position: static; display: flex; gap: var(--s4); overflow-x: auto; padding: var(--s5) 20px var(--s7); scroll-snap-type: x mandatory; }
+html:not(.js) .card { flex: 0 0 var(--cw); height: var(--ch); scroll-snap-align: center; }
+html:not(.js) .explore, html:not(.js) .shelf-ctrl { display: none; }
+
+.card { position: absolute; left: 50%; top: 50%; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2 - 20px) 0 0 calc(var(--cw) / -2); display: flex; flex-direction: column; gap: var(--s3); padding: 22px; background: var(--surface); border: 1px solid var(--rule-ink); border-radius: var(--r4); box-shadow: var(--shadow-card); transform-style: preserve-3d; backface-visibility: hidden; will-change: transform; cursor: pointer; transition: border-color .3s, box-shadow .3s; }
+html:not(.js) .card { position: relative; left: auto; top: auto; margin: 0; }
+.card.is-active { border-color: rgba(15, 83, 186, .35); box-shadow: 0 2px 4px rgba(15, 35, 70, .06), 0 40px 80px -24px rgba(15, 52, 120, .38); }
+.card h3 { font-size: 23px; letter-spacing: -.02em; }
+.card .card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; font-size: 14.5px; font-weight: 600; color: var(--muted); border-top: 1px solid var(--rule-ink); padding-top: var(--s3); }
+.card-foot .ico { width: 18px; height: 18px; color: var(--cobalt); transition: transform .25s var(--ease); }
+.card.is-active .card-foot .ico { transform: translateX(3px); }
+
+/* Mini tableros dentro de cada tarjeta */
+.mock { flex: 1; border-radius: var(--r3); background: var(--ground-2); border: 1px solid var(--rule-ink); padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--muted); overflow: hidden; }
+.mock .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mock b { color: var(--ink); font-weight: 700; }
+.chip { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; text-transform: uppercase; }
+.chip.red { background: var(--red-tint); color: var(--red-ink); }
+.chip.green { background: var(--green-tint); color: var(--green-ink); }
+.chip.amber { background: var(--amber-tint); color: var(--amber-ink); }
+.chip.blue { background: var(--cobalt-tint); color: var(--cobalt-ink); }
+.mx { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 5px; align-items: center; }
+.mx span { height: 18px; border-radius: 5px; background: var(--surface); border: 1px solid var(--rule-ink); }
+.mx i { height: 18px; border-radius: 5px; display: block; }
+.mx i.ok { background: #CDEFE2; } .mx i.wa { background: #FBE3B8; } .mx i.ba { background: #F6C9C3; }
+.cite { display: flex; gap: 8px; align-items: flex-start; background: var(--surface); border: 1px solid var(--rule-ink); border-radius: 8px; padding: 8px 10px; line-height: 1.35; }
+.cite .ico { width: 16px; height: 16px; color: var(--green-ink); margin-top: 1px; }
+.segs { display: flex; height: 34px; border-radius: 8px; overflow: hidden; font-size: 11.5px; font-weight: 700; color: #fff; }
+.segs span { display: grid; place-items: center; }
+.big { font-size: 40px; font-weight: 780; letter-spacing: -.03em; color: var(--ink); line-height: 1; }
+.bar { height: 8px; border-radius: 99px; background: var(--surface); border: 1px solid var(--rule-ink); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--cobalt); border-radius: 99px; }
+.steps-mini { display: flex; flex-direction: column; gap: 9px; }
+.steps-mini div { display: flex; align-items: center; gap: 10px; }
+.steps-mini .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--rule); background: var(--surface); flex: none; }
+.steps-mini .dot.on { background: var(--green); border-color: var(--green); }
+
+/* Botón Explorar */
+.explore { position: absolute; z-index: 400; left: calc(50% + var(--cw) / 2 - 58px); top: calc(50% - var(--ch) / 2 - 62px); width: 116px; height: 116px; border-radius: 50%; border: 1.5px solid var(--cobalt); background: rgba(250, 251, 253, .96); color: var(--cobalt); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-1); transition: transform .3s var(--ease), background-color .2s, color .2s, opacity .25s; }
+.explore:hover { background: var(--cobalt); color: #fff; transform: scale(1.04); }
+.explore svg.ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 18s linear infinite; }
+.explore svg.ring text { font: 700 10px/1 var(--font); letter-spacing: 0; fill: currentColor; }
+.explore .play { width: 26px; height: 26px; fill: currentColor; stroke: none; margin-left: 3px; }
+.stage.is-moving .explore { opacity: .0; transform: scale(.9); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.shelf-ctrl { display: flex; align-items: center; justify-content: center; gap: var(--s4); margin-top: calc(var(--s3) * -1); }
+.shelf-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: border-color .2s, color .2s; }
+.shelf-ctrl button:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.hint { font-size: 14px; color: var(--faint); min-width: 16ch; text-align: center; }
+
+/* Secciones */
+.sec { padding: var(--s10) 0; }
+section[id], .shelf { scroll-margin-top: 80px; }
+.sec-head { max-width: 760px; }
+.sec-head h2 { margin-top: var(--s4); }
+.sec-head p:not(.lbl) { margin-top: var(--s4); font-size: 19px; color: var(--muted); max-width: 60ch; }
+.band { background: var(--ground-2); border-block: 1px solid var(--rule); }
+
+/* Comparación */
+.compare { margin-top: var(--s7); border: 1px solid var(--rule); border-radius: var(--r4); background: var(--surface); overflow: hidden; }
+.cmp-row { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.1fr) minmax(0, 1.1fr); border-top: 1px solid var(--rule-ink); }
+.cmp-row:first-child { border-top: 0; }
+.cmp-row > * { padding: 18px 22px; }
+.cmp-head { background: var(--ground-2); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cmp-head .yes { color: var(--green-ink); }
+.cmp-topic { font-weight: 700; }
+.cmp-no, .cmp-yes { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.5; }
+.cmp-no { color: var(--muted); }
+.cmp-no .ico { color: #9AA6B6; margin-top: 2px; }
+.cmp-yes { background: linear-gradient(0deg, rgba(231, 247, 240, .55), rgba(231, 247, 240, .55)); }
+.cmp-yes .ico { color: var(--green-ink); margin-top: 2px; }
+
+/* El dolor de cada área */
+.pains { margin-top: var(--s7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.pain { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r4); padding: var(--s6); display: flex; flex-direction: column; gap: var(--s3); }
+.pain > .lbl { align-self: flex-start; }
+.pain h3 { font-size: 23px; letter-spacing: -.02em; margin-top: var(--s2); }
+.pain p { color: var(--muted); }
+.pain .gets { margin-top: auto; padding-top: var(--s4); border-top: 1px solid var(--rule-ink); display: flex; gap: 10px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.pain .gets .ico { color: var(--green-ink); margin-top: 2px; }
+
+/* Recorrido de una glosa: el caso avanza paso a paso */
+.flow { margin-top: var(--s8); }
+.flow-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s5); }
+.flow-top h3 { font-size: clamp(24px, 2.6vw, 30px); letter-spacing: -.02em; }
+.flow-top p { color: var(--muted); max-width: 56ch; }
+.pipe { --at: 0; margin-top: var(--s6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--s5); row-gap: var(--s6); position: relative; }
+.pipe::before, .pipe::after { content: ""; position: absolute; top: 27px; left: 28px; height: 2px; }
+.pipe::before { right: 28px; background: var(--rule); }
+.pipe::after { width: calc(var(--at) * (100% + var(--s5)) / 4); background: var(--cobalt); transition: width .6s var(--ease); }
+.pipe-step { scroll-margin-top: 90px; grid-row: 1; grid-column: var(--c); appearance: none; background: none; border: 0; margin: 0; padding: 0 0 var(--s2); font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); border-radius: var(--r2); }
+.pipe-step .n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1.5px solid var(--rule); color: var(--cobalt); font-weight: 750; font-size: 18px; position: relative; z-index: 1; transition: background-color .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease); }
+.pipe-step:hover .n { border-color: var(--cobalt); }
+.pipe-step.is-on .n { background: var(--cobalt); border-color: var(--cobalt); color: #fff; box-shadow: 0 10px 22px -10px rgba(15, 82, 186, .7); }
+.pipe-step .who { margin-top: var(--s2); font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--cobalt-ink); }
+.pipe-step .who.is-amber { color: var(--amber-ink); }
+.pipe-step .who.is-green { color: var(--green-ink); }
+.pipe-step .t { font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; color: var(--ink); }
+.pipe-step .p { color: var(--muted); font-size: 16px; line-height: 1.5; }
+.flow-panel { grid-row: 2; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r4); padding: var(--s6); box-shadow: var(--shadow-1); }
+.flow-panel[hidden] { display: none; }
+html.anim .flow-panel { animation: fp-in .45s var(--ease); }
+@keyframes fp-in { from { opacity: .35; transform: translateY(8px); } }
+.fp-doc { background: var(--ground-2); border: 1px solid var(--rule-ink); border-radius: var(--r3); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s3); font-size: 15px; line-height: 1.5; color: var(--muted); }
+.fp-doc .row { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); flex-wrap: wrap; }
+.fp-doc b { color: var(--ink); font-weight: 700; }
+.fp-doc .kv { display: flex; justify-content: space-between; gap: var(--s4); border-top: 1px solid var(--rule-ink); padding-top: var(--s2); }
+.fp-doc .kv b { text-align: right; }
+.fp-doc .quote { color: var(--ink); border-left: 3px solid #E9B872; padding: 2px 0 2px var(--s3); }
+.fp-doc .cite { font-size: 14.5px; }
+.lit { display: block; margin-top: 2px; color: var(--ink); font: 400 13.5px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.fp-side { display: flex; flex-direction: column; gap: var(--s4); }
+.fp-side > .lbl { align-self: flex-start; }
+.fp-side p { color: var(--muted); }
+.fp-side .small { font-size: 15px; color: var(--faint); border-top: 1px solid var(--rule-ink); padding-top: var(--s3); }
+.fp-side .btn { align-self: flex-start; }
+
+/* Casos */
+.cases { margin-top: var(--s7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+.case { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r4); padding: var(--s6); display: flex; flex-direction: column; gap: var(--s4); }
+.case > .lbl { align-self: flex-start; }
+.case .stat { display: flex; flex-direction: column; gap: var(--s2); }
+.case .stat strong { font-size: clamp(56px, 7vw, 84px); font-weight: 800; letter-spacing: -.04em; line-height: .95; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.case .stat span { font-size: 18px; font-weight: 650; line-height: 1.3; }
+.case p { color: var(--muted); }
+.case .src { font-size: 14.5px; color: var(--faint); border-top: 1px solid var(--rule-ink); padding-top: var(--s3); margin-top: auto; }
+.case figure img { border-radius: var(--r2); border: 1px solid var(--rule-ink); }
+.facts { margin-top: var(--s5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--r4); background: var(--surface); }
+.fact { padding: var(--s5) var(--s5); border-left: 1px solid var(--rule-ink); }
+.fact:first-child { border-left: 0; }
+.fact strong { display: block; font-size: 34px; font-weight: 780; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.fact span { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); line-height: 1.45; }
+.note { margin-top: var(--s4); font-size: 15px; color: var(--faint); max-width: 80ch; }
+
+/* Transparencia */
+.trio { margin-top: var(--s7); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
+.col { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r4); padding: var(--s6); }
+.col h3 { margin-bottom: var(--s4); }
+.price { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 4px var(--s4); align-items: baseline; padding: var(--s3) 0; border-top: 1px solid var(--rule-ink); }
+.price:first-of-type { border-top: 0; padding-top: 0; }
+.price strong { font-size: 30px; font-weight: 780; letter-spacing: -.03em; color: var(--cobalt); font-variant-numeric: tabular-nums; }
+.price span { font-size: 15.5px; color: var(--muted); line-height: 1.4; }
+.col .small { margin-top: var(--s4); font-size: 15px; color: var(--muted); }
+.list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
+.list li { display: flex; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--ink); }
+.list .ico { margin-top: 2px; }
+.list.no .ico { color: var(--red-ink); }
+.list.yes .ico { color: var(--green-ink); }
+
+/* Calculadora */
+.calc { margin-top: var(--s7); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--s5); align-items: start; }
+.calc-in, .calc-out { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r4); padding: var(--s6); }
+.field { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4) 0; border-top: 1px solid var(--rule-ink); }
+.field:first-child { border-top: 0; padding-top: 0; }
+.field-top { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); }
+.field label { font-weight: 650; font-size: 16px; }
+.field output, .field .val { font-weight: 750; font-size: 18px; color: var(--cobalt-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.field small { color: var(--faint); font-size: 14px; line-height: 1.45; }
+input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--cobalt) var(--p, 50%), #DCE4EF var(--p, 50%)); }
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 99px; background: #DCE4EF; }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--cobalt); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: var(--surface); border: 2px solid var(--cobalt); box-shadow: 0 2px 6px rgba(15, 35, 70, .2); }
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 2px solid var(--cobalt); }
+.money { display: flex; align-items: center; gap: 8px; border: 1px solid var(--rule); border-radius: var(--r2); padding: 0 12px; background: var(--ground); }
+.money span { color: var(--faint); font-weight: 600; }
+.money input { border: 0; background: transparent; font: 650 18px/1 var(--font); color: var(--ink); width: 100%; min-height: 46px; outline: none; font-variant-numeric: tabular-nums; }
+.money:focus-within { border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(15, 82, 186, .15); }
+.out-row { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s3) 0; border-top: 1px solid var(--rule-ink); font-size: 16px; }
+.out-row:first-of-type { border-top: 0; }
+.out-row b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.out-row.minus b { color: var(--red-ink); }
+.out-big { margin-top: var(--s4); padding: var(--s5); border-radius: var(--r3); background: var(--green-tint); border: 1px solid rgba(4, 120, 87, .2); }
+.out-big span { display: block; font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green-ink); }
+.out-big strong { display: block; margin-top: 6px; font-size: clamp(32px, 4vw, 44px); font-weight: 800; letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.05; }
+.calc-out .small { margin-top: var(--s4); font-size: 14.5px; color: var(--faint); }
+.calc-out .btn { margin-top: var(--s5); width: 100%; }
+
+/* Contacto */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: start; }
+.quick { margin-top: var(--s6); display: flex; flex-direction: column; gap: var(--s3); max-width: 420px; }
+.quick .btn { justify-content: flex-start; }
+.form { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r4); padding: var(--s6); display: flex; flex-direction: column; gap: var(--s4); box-shadow: var(--shadow-1); }
+.form label { font-weight: 650; font-size: 15.5px; }
+.form input[type="text"], .form input[type="email"] { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--rule); border-radius: var(--r2); background: var(--ground); font: 400 17px/1.2 var(--font); color: var(--ink); margin-top: 6px; transition: border-color .2s, box-shadow .2s; }
+.form input:focus { outline: none; border-color: var(--cobalt); box-shadow: 0 0 0 3px rgba(15, 82, 186, .15); }
+.form input[aria-invalid="true"] { border-color: var(--red-ink); }
+.err { display: block; min-height: 0; color: var(--red-ink); font-size: 14px; margin-top: 4px; }
+.form .btn { width: 100%; margin-top: var(--s2); }
+.form .small { font-size: 14px; color: var(--faint); }
+.ok-msg { display: none; border-radius: var(--r2); background: var(--green-tint); border: 1px solid rgba(4, 120, 87, .2); padding: var(--s4); color: var(--ink); font-size: 15.5px; }
+.form.is-sent .ok-msg { display: block; }
+
+/* Pie */
+.foot { border-top: 1px solid var(--rule); padding: var(--s8) 0 var(--s7); }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: var(--s6); }
+.foot p, .foot li { color: var(--muted); font-size: 15px; }
+.foot ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.foot a { color: var(--muted); text-decoration: none; }
+.foot .brand { color: var(--ink); }
+.foot a:hover { color: var(--cobalt); }
+.foot h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--s3); }
+.foot-legal a { color: inherit; }
+.foot-legal { margin-top: var(--s7); padding-top: var(--s4); border-top: 1px solid var(--rule-ink); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3); font-size: 14px; color: var(--faint); }
+
+/* Modal */
+html.modal-open { overflow: hidden; }
+.modal { position: fixed; inset: 0; z-index: 200; }
+.modal[hidden] { display: none; }
+.modal-panel { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--ground); transform-origin: 50% 40%; }
+.modal-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); height: 72px; background: rgba(250, 251, 253, .96); border-bottom: 1px solid var(--rule); }
+.modal-bar .brand { font-size: 18px; }
+.m-close { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); font: 600 15px/1 var(--font); cursor: pointer; }
+.m-close:hover { border-color: var(--cobalt); color: var(--cobalt); }
+.modal-body { padding: var(--s7) 0 var(--s9); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s7) var(--s8); }
+.m-head h2 { margin-top: var(--s4); font-size: clamp(32px, 4.4vw, 54px); }
+.m-lead { margin-top: var(--s4); font-size: 19px; color: var(--muted); }
+.m-metrics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.metric { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r3); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s2); }
+.metric strong { font-size: clamp(30px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; color: var(--ink); font-variant-numeric: tabular-nums; }
+.metric span.d { font-size: 15.5px; color: var(--muted); line-height: 1.45; }
+.metric .lbl { align-self: flex-start; margin-top: auto; }
+.m-fig { grid-row: 1 / span 1; grid-column: 2; align-self: start; }
+.modal-body.is-wide .m-head { grid-column: 1 / -1; max-width: 780px; }
+.modal-body.is-wide .m-fig { grid-column: 1 / -1; grid-row: auto; }
+.m-fig .ink { border-radius: var(--r3); overflow: hidden; border: 1px solid var(--rule); background: var(--surface); box-shadow: var(--shadow-card); }
+.m-fig img { width: 100%; height: auto; }
+.m-fig figcaption { margin-top: var(--s3); font-size: 14.5px; color: var(--faint); }
+.m-steps { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--s6); border-top: 1px solid var(--rule); padding-top: var(--s6); }
+.m-steps ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); counter-reset: st; }
+.m-steps li { counter-increment: st; position: relative; padding-top: 44px; font-size: 16px; line-height: 1.5; }
+.m-steps li::before { content: counter(st); position: absolute; top: 0; left: 0; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--cobalt); color: #fff; font-weight: 750; font-size: 14px; }
+.m-steps li::after { content: ""; position: absolute; top: 16px; left: 40px; right: -12px; height: 1.5px; background: var(--rule); }
+.m-steps li:last-child::after { display: none; }
+.m-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4); padding: var(--s6); border-radius: var(--r4); background: var(--ink); color: #fff; }
+.m-cta p { font-size: 20px; font-weight: 650; letter-spacing: -.01em; margin-right: auto; max-width: 34ch; }
+.m-cta .btn-primary { background: #fff; color: var(--cobalt-ink); }
+.m-cta .btn-primary:hover { background: var(--cobalt-tint); }
+
+/* Revelado del modal: máscaras y tinta */
+.mask { display: block; overflow: hidden; padding-bottom: .06em; }
+.mi { display: block; }
+html.anim .modal .mi { transform: translateY(105%); transition: transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 120ms); }
+html.anim .modal.is-open .mi { transform: none; }
+html.anim .modal .metric, html.anim .modal .m-steps, html.anim .modal .m-cta { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + 300ms); }
+html.anim .modal.is-open .metric, html.anim .modal.is-open .m-steps, html.anim .modal.is-open .m-cta { opacity: 1; transform: none; }
+@property --r { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+html.anim .modal .ink { --r: 0%; -webkit-mask-image: radial-gradient(circle at 18% 24%, #000 calc(var(--r) - 22%), transparent var(--r)); mask-image: radial-gradient(circle at 18% 24%, #000 calc(var(--r) - 22%), transparent var(--r)); transition: --r 1.5s cubic-bezier(.45, 0, .2, 1) .35s; }
+html.anim .modal.is-open .ink { --r: 170%; }
+html.anim .modal .ink img { transform: scale(1.06); filter: saturate(.6); transition: transform 1.8s var(--ease) .35s, filter 1.4s var(--ease) .5s; }
+html.anim .modal.is-open .ink img { transform: none; filter: none; }
+
+/* Aparición al bajar */
+html.rv-on [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+html.rv-on [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Cursor propio */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input[type="text"], html.has-cursor input[type="email"], html.has-cursor textarea { cursor: text !important; }
+.cursor, .cursor-dot { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 1000; border-radius: 50%; }
+.cursor { width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1.5px solid rgba(30, 41, 59, .5); display: grid; place-items: center; transition: width .28s var(--ease), height .28s var(--ease), margin .28s var(--ease), background-color .28s var(--ease), border-color .28s var(--ease), opacity .2s; }
+.cursor span { font: 750 11.5px/1.15 var(--font); letter-spacing: .1em; color: #fff; text-align: center; opacity: 0; transition: opacity .2s; }
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--cobalt); transition: opacity .2s; }
+.cursor.is-link { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-color: var(--cobalt); }
+.cursor.is-view { width: 108px; height: 108px; margin: -54px 0 0 -54px; background: var(--cobalt); border-color: var(--cobalt); }
+.cursor.is-view span { opacity: 1; }
+.cursor.is-view + .cursor-dot, .cursor.is-off, .cursor.is-off + .cursor-dot, .cursor.is-text, .cursor.is-text + .cursor-dot { opacity: 0; }
+
+/* Pantallas medianas y celulares */
+@media (max-width: 1020px) {
+  .hero-head { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+  .hero-head h1 { max-width: 16ch; }
+  .modal-body { grid-template-columns: minmax(0, 1fr); }
+  .m-fig { grid-column: 1; grid-row: auto; }
+  .m-steps { grid-template-columns: minmax(0, 1fr); }
+  .trio { grid-template-columns: minmax(0, 1fr); }
+  .calc, .contact { grid-template-columns: minmax(0, 1fr); }
+  .contact { gap: var(--s6); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--rule-ink); }
+}
+@media (max-width: 860px) {
+  .nav-links, .nav .btn { display: none; }
+  .menu-btn { display: inline-flex; margin-left: 10px; }
+  .lang-sw { margin-left: auto; }
+  .nav.is-open .nav-links { display: flex; flex-direction: column; gap: 0; position: absolute; top: 72px; left: 0; right: 0; background: var(--ground); border-bottom: 1px solid var(--rule); padding: var(--s2) 20px var(--s5); }
+  .nav.is-open .nav-links a { display: block; padding: 14px 0; font-size: 18px; border-bottom: 1px solid var(--rule-ink); }
+  .nav.is-open .nav-links li:last-child a { border-bottom: 0; }
+  .nav.is-open .nav-cta { display: flex; }
+}
+@media (max-width: 767px) {
+  body { font-size: 16.5px; }
+  :root { --cw: min(78vw, 318px); --ch: 430px; }
+  .hero { padding-top: var(--s7); }
+  .hero-side .lead { font-size: 17.5px; }
+  .cta-row .btn { flex: 1 1 100%; }
+  .tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .explore { width: 84px; height: 84px; left: calc(50% + var(--cw) / 2 - 64px); top: calc(50% - var(--ch) / 2 - 52px); }
+  .sec { padding: var(--s9) 0; }
+  .cmp-row { grid-template-columns: minmax(0, 1fr); }
+  .cmp-row > * { padding: 12px 18px; }
+  .cmp-row.cmp-head { display: none; }
+  .cmp-topic { padding-top: 18px; background: var(--ground-2); }
+  .cmp-no::before { content: "Antes:"; font-weight: 700; color: var(--muted); margin-right: -4px; }
+  .cmp-yes::before { content: "Glosafy:"; font-weight: 700; color: var(--green-ink); margin-right: -4px; }
+  .pains { grid-template-columns: minmax(0, 1fr); }
+  .pain { padding: var(--s5); }
+  .pipe { grid-template-columns: minmax(0, 1fr); row-gap: var(--s4); }
+  .pipe::before, .pipe::after { display: none; }
+  .pipe-step, .flow-panel { grid-row: auto; grid-column: auto; }
+  .pipe-step { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: var(--s4); row-gap: 2px; align-items: start; }
+  .pipe-step .n { grid-row: 1 / span 3; }
+  .pipe-step .who, .pipe-step .t, .pipe-step .p { grid-column: 2; }
+  .pipe-step .who { margin-top: 4px; }
+  .flow-panel { grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding: var(--s4); margin-bottom: var(--s3); }
+  .fp-doc { padding: var(--s4); }
+  .cases { grid-template-columns: minmax(0, 1fr); }
+  .case, .col, .calc-in, .calc-out, .form { padding: var(--s5); }
+  .m-metrics { grid-template-columns: minmax(0, 1fr); }
+  .m-steps ol { grid-template-columns: minmax(0, 1fr); }
+  .m-steps li { padding: 4px 0 0 46px; }
+  .m-steps li::after { display: none; }
+  .m-cta { padding: var(--s5); }
+  .foot-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .fact { border-left: 0 !important; border-top: 1px solid var(--rule-ink); }
+  .fact:first-child { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
+  .explore svg.ring { animation: none; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="grain" aria-hidden="true"></div>
 
-<header class="site-header">
-  <nav class="wrap nav" aria-label="Principal">
-    <a class="logo" href="/" aria-label="Glosafy, inicio">Glosafy</a>
-    <ul>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#como-funciona">Cómo funciona</a></li>
-      <li><a href="#seguridad">Seguridad</a></li>
-      <li><a href="/herramientas/">Herramientas gratis</a></li>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 19.5l1.4-4.1A7.5 7.5 0 1 1 8.6 18.6z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#inicio" aria-label="Glosafy, inicio">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F52BA"/><path d="M20 18h17l9 9v19a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 35l5 5 10-11" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Glosafy
+    </a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#modulos">Módulos</a></li>
+      <li><a href="#casos">Casos</a></li>
+      <li><a href="#transparencia">Transparencia</a></li>
+      <li><a href="#calculadora">Calculadora</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
-    <a class="btn btn-primary" href="#contacto">Hablemos</a>
-  </nav>
+    <a class="btn btn-primary" href="#contacto">Agendar demo</a>
+    <a class="lang-sw" href="/en/" hreflang="en" lang="en" aria-label="Read this page in English">EN</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </div>
 </header>
 
 <main id="contenido">
-  <section class="hero" aria-labelledby="titulo">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="bar" aria-hidden="true"></div>
-        <h1 id="titulo">Recupere la plata que las EPS le glosan.</h1>
-        <p class="lead">Defendemos cada glosa a tiempo y con la prueba exacta, y le ayudamos a evitar las que nacen de errores en la factura. Inteligencia artificial con revisión de un médico auditor, para IPS en Colombia.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#contacto">Agendar una conversación</a>
-          <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
+<section class="hero" id="inicio" aria-labelledby="hero-t">
+  <div class="wrap hero-head">
+    <div>
+      <p class="lbl">Auditoría de cuentas médicas · IPS de Colombia</p>
+      <h1 id="hero-t">Recupere lo que las EPS le glosan. Y evite la próxima glosa.</h1>
+    </div>
+    <div class="hero-side">
+      <p class="lead">Cruzamos cada glosa con la historia clínica tal como quedó escrita: hallamos el registro original que la desmiente, con fecha, hora y folio, y le entregamos a facturación la respuesta. Nunca alteramos la historia. Solo cobramos sobre lo que se recupera.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contacto" data-interes="Demostración">Agendar demostración <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#contacto" data-interes="Diagnóstico gratis">Pedir diagnóstico gratis</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="shelf" id="modulos">
+    <h2 class="sr">Módulos de Glosafy</h2>
+    <div class="tabs" role="tablist" aria-label="Módulos" aria-controls="shelf">
+      <button class="tab" role="tab" type="button" aria-selected="true" data-go="0">Antes de radicar</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-go="1">Defensa de glosas</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-go="2">Pertinencia médica</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-go="3">Plazos y alertas</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-go="4">Conciliación y cartera</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-go="5">Diagnóstico gratis</button>
+      <button class="tab" role="tab" type="button" aria-selected="false" tabindex="-1" data-go="6">Casos reales</button>
+    </div>
+
+    <div class="stage" id="shelf" aria-roledescription="carrusel" aria-label="Módulos de Glosafy. Use las flechas para cambiar de módulo y Enter para abrirlo.">
+      <div class="track">
+        <div class="card" data-id="filtro" role="button" tabindex="0" aria-label="Filtro antes de radicar. Abrir el módulo.">
+          <div class="card-top"><span class="lbl">Antes de radicar</span></div>
+          <h3>Filtro antes de radicar</h3>
+          <div class="mock" aria-hidden="true">
+            <div class="row"><b>Factura FEV2002</b><span class="chip red">Rojo</span></div>
+            <div class="mx"><small>Servicio</small><small>Fac.</small><small>Tar.</small><small>Ord.</small><small>Pert.</small></div>
+            <div class="mx"><span></span><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="ok"></i></div>
+            <div class="mx"><span></span><i class="ok"></i><i class="ba"></i><i class="ok"></i><i class="ok"></i></div>
+            <div class="mx"><span></span><i class="ba"></i><i class="ba"></i><i class="wa"></i><i class="ok"></i></div>
+            <div class="mx"><span></span><i class="ok"></i><i class="ok"></i><i class="wa"></i><i class="ok"></i></div>
+            <div class="mx"><span></span><i class="ok"></i><i class="ba"></i><i class="ba"></i><i class="ok"></i></div>
+            <div class="row" style="margin-top:auto"><span>En riesgo</span><b class="num">$3.309.800</b></div>
+          </div>
+          <p class="card-foot">41 reglas por factura <svg class="ico"><use href="#i-arrow"/></svg></p>
+        </div>
+
+        <div class="card" data-id="defensa" role="button" tabindex="-1" aria-label="Defensa de glosas con prueba exacta. Abrir el módulo.">
+          <div class="card-top"><span class="lbl">Defensa de glosas</span></div>
+          <h3>Respuesta con prueba exacta</h3>
+          <div class="mock" aria-hidden="true">
+            <div class="row"><b>Glosa UCI</b><b class="num">$5.557.500</b></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>HC · folio 2 · 05:10<br>Ingreso a UCI, norepinefrina</span></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>HC · folio 2 · 08:00<br>Norepinefrina en descenso</span></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>HC · folio 2 · 08:00<br>24 h sin vasopresor, traslado</span></div>
+            <div class="row" style="margin-top:auto"><span>Citas comprobadas</span><span class="chip green">14 de 14</span></div>
+          </div>
+          <p class="card-foot">Registro original, folio y hora <svg class="ico"><use href="#i-arrow"/></svg></p>
+        </div>
+
+        <div class="card" data-id="pertinencia" role="button" tabindex="-1" aria-label="Pertinencia en urgencias, UCI y hospitalización. Abrir el módulo.">
+          <div class="card-top"><span class="lbl">Pertinencia médica</span></div>
+          <h3>Urgencias, UCI y hospitalización</h3>
+          <div class="mock" aria-hidden="true">
+            <div class="segs"><span style="flex:1;background:#5B8BD6">Urg.</span><span style="flex:1.4;background:#0F52BA">UCI</span><span style="flex:2;background:#0B3F91">Hospitalización</span></div>
+            <div class="row"><span>Urgencia no reconocida</span><b class="num">$80.750</b></div>
+            <div class="row"><span>Ingreso a UCI</span><b class="num">$5.557.500</b></div>
+            <div class="row"><span>Estancia prolongada</span><b class="num">$665.000</b></div>
+            <div class="row" style="margin-top:auto"><span>Decide</span><span class="chip blue">Médico auditor</span></div>
+          </div>
+          <p class="card-foot">Caso ficticio de demostración <svg class="ico"><use href="#i-arrow"/></svg></p>
+        </div>
+
+        <div class="card" data-id="plazos" role="button" tabindex="-1" aria-label="Plazos y alertas. Abrir el módulo.">
+          <div class="card-top"><span class="lbl">Plazos y alertas</span></div>
+          <h3>Ningún plazo se vence sin aviso</h3>
+          <div class="mock" aria-hidden="true">
+            <div class="row" style="align-items:flex-end"><span><span class="big num">20</span><br>para glosar</span><span><span class="big num">15</span><br>para responder</span><span><span class="big num">10</span><br>para decidir</span></div>
+            <div class="row"><span>Factura FEV3003</span><span class="chip amber">Urgente</span></div>
+            <div class="bar"><i style="width:78%"></i></div>
+            <div class="row"><span>Vence en 3 días hábiles</span><b class="num">$1.481.000</b></div>
+          </div>
+          <p class="card-foot">Días hábiles con festivos <svg class="ico"><use href="#i-arrow"/></svg></p>
+        </div>
+
+        <div class="card" data-id="conciliacion" role="button" tabindex="-1" aria-label="Conciliación y cartera. Abrir el módulo.">
+          <div class="card-top"><span class="lbl">Conciliación y cartera</span></div>
+          <h3>Del levantamiento al pago</h3>
+          <div class="mock" aria-hidden="true">
+            <div class="steps-mini">
+              <div><span class="dot on"></span>Glosa analizada</div>
+              <div><span class="dot on"></span>Respuesta aprobada</div>
+              <div><span class="dot on"></span>Radicada ante la EPS</div>
+              <div><span class="dot"></span>Decisión con soporte</div>
+              <div><span class="dot"></span>Conciliación</div>
+              <div><span class="dot"></span>Pago comparado con el contrato</div>
+            </div>
+          </div>
+          <p class="card-foot">Cada caso, hasta el pago <svg class="ico"><use href="#i-arrow"/></svg></p>
+        </div>
+
+        <div class="card" data-id="diagnostico" role="button" tabindex="-1" aria-label="Diagnóstico gratis. Abrir el módulo.">
+          <div class="card-top"><span class="lbl is-green">Gratis</span></div>
+          <h3>Diagnóstico de sus glosas</h3>
+          <div class="mock" aria-hidden="true">
+            <div class="row"><b>Informe Nivel 1</b><span class="chip green">24 a 48 h</span></div>
+            <div><span>Glosado fuera de plazo</span><div class="bar" style="margin-top:6px"><i style="width:62%"></i></div></div>
+            <div><span>Respuestas tardías</span><div class="bar" style="margin-top:6px"><i style="width:38%;background:#B45309"></i></div></div>
+            <div><span>Todavía en término</span><div class="bar" style="margin-top:6px"><i style="width:48%;background:#10B981"></i></div></div>
+            <div class="row" style="margin-top:auto"><span>Datos de pacientes</span><b>Ninguno</b></div>
+          </div>
+          <p class="card-foot">Solo con su listado en Excel <svg class="ico"><use href="#i-arrow"/></svg></p>
+        </div>
+
+        <div class="card" data-id="casos" role="button" tabindex="-1" aria-label="Casos reales y públicos. Abrir el módulo.">
+          <div class="card-top"><span class="lbl is-plain">Casos públicos</span></div>
+          <h3>Probado con casos reales</h3>
+          <div class="mock" aria-hidden="true">
+            <span class="big num" style="font-size:56px;color:#0F52BA">279</span>
+            <span>días hábiles tarde llegó una glosa que el hospital igual aceptó</span>
+            <div class="row" style="margin-top:auto;border-top:1px solid rgba(30,41,59,.1);padding-top:10px"><span>Tribunal de Cúcuta, 2021</span><b class="num">$402 M</b></div>
+          </div>
+          <p class="card-foot">Fuentes públicas <svg class="ico"><use href="#i-arrow"/></svg></p>
         </div>
       </div>
 
-      <figure class="card-demo" aria-label="Ejemplo ilustrativo de un dictamen de glosas, con datos ficticios">
-        <header>
-          <div>
-            <div class="tag">Factura FEV3003 · EPS Demo</div>
-            <div class="amount">6 glosas · $1.481.000</div>
+      <button class="explore" type="button" aria-label="Explorar el módulo activo">
+        <svg class="ring" viewBox="0 0 116 116" aria-hidden="true"><defs><path id="circ" d="M58 58m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#circ" textLength="268" lengthAdjust="spacing">EXPLORAR MÓDULO · EXPLORAR MÓDULO · </textPath></text></svg>
+        <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+      </button>
+    </div>
+
+    <div class="shelf-ctrl">
+      <button type="button" data-step="-1" aria-label="Módulo anterior"><svg class="ico"><use href="#i-left"/></svg></button>
+      <p class="hint" id="shelf-status" aria-live="polite">Módulo 1 de 7</p>
+      <button type="button" data-step="1" aria-label="Módulo siguiente"><svg class="ico"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="como" aria-labelledby="como-t">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="lbl">Cómo trabajamos</p>
+      <h2 id="como-t">La glosa se gana en la historia clínica</h2>
+      <p>Facturación sabe que el servicio se prestó. La prueba ya está en la historia clínica, en lo que el médico escribió el día de la atención. Glosafy la encuentra y la pone en la respuesta, sin tocar una sola línea de la historia.</p>
+    </div>
+
+    <div class="pains">
+      <article class="pain" data-reveal>
+        <span class="lbl">Si usted factura</span>
+        <h3>La glosa llega con un código, un valor y un plazo que ya empezó a correr</h3>
+        <p>Usted sabe que el servicio se prestó, pero la prueba está en la historia clínica, entre cientos de folios, y el plazo no espera a que alguien la encuentre.</p>
+        <p class="gets"><svg class="ico"><use href="#i-check"/></svg><span>Con Glosafy recibe la respuesta armada, con el registro original citado y el plazo contado.</span></p>
+      </article>
+      <article class="pain" data-reveal style="--d:1">
+        <span class="lbl is-amber">Si usted es médico</span>
+        <h3>Lo que hizo ya quedó escrito. El problema es encontrarlo</h3>
+        <p>Semanas después le preguntan por una atención que usted registró en su momento. No debería tener que escribir nada nuevo ni dejar el turno para buscar en la historia.</p>
+        <p class="gets"><svg class="ico"><use href="#i-check"/></svg><span>Con Glosafy, su registro original aparece con fecha, hora y folio. La historia no se toca.</span></p>
+      </article>
+    </div>
+
+    <div class="flow" data-reveal>
+      <div class="flow-top">
+        <h3>Una glosa, de la EPS a la respuesta</h3>
+        <p>Toque cada paso. Caso ficticio de demostración: la EPS glosa dos días de hospitalización por $665.000.</p>
+      </div>
+      <div class="pipe">
+        <button class="pipe-step is-on" type="button" id="fs-1" aria-expanded="true" aria-controls="fp-1" style="--c:1">
+          <span class="n">1</span><span class="who">Glosafy</span><span class="t">Identifica la glosa</span>
+          <span class="p">Lee el motivo de la EPS, el valor y el servicio objetado, y cuenta el plazo para responder.</span>
+        </button>
+        <div class="flow-panel" id="fp-1" role="region" aria-labelledby="fs-1">
+          <div class="fp-doc">
+            <div class="row"><b>Glosa de la EPS · factura FEV4004</b><span class="chip amber">Pertinencia</span></div>
+            <p class="quote">«Estancia prolongada: los días 8 y 9 de hospitalización no se justifican; la paciente tenía criterios de egreso desde el día 7.»</p>
+            <div class="kv"><span>Valor glosado</span><b class="num">$665.000</b></div>
+            <div class="kv"><span>Plazo para responder</span><b>15 días hábiles</b></div>
+            <div class="kv"><span>Dónde buscar</span><b>Historia clínica de la estancia</b></div>
           </div>
-          <span class="chip chip-ok">19/19 citas verificadas</span>
-        </header>
-        <div class="demo-row"><span>Autorización vigente</span><span class="chip chip-ok">Defender</span></div>
-        <div class="demo-row"><span>Soporte sí radicado</span><span class="chip chip-ok">Defender</span></div>
-        <div class="demo-row"><span>Glosa fuera de plazo</span><span class="chip chip-ok">Defender</span></div>
-        <div class="demo-row"><span>Estancia del día 4</span><span class="chip chip-med">Médico auditor</span></div>
-        <div class="demo-row"><span>Diferencia tarifaria real</span><span class="chip chip-acc">Aceptar $15.000</span></div>
-        <div class="cite">«La firma del profesional consta en el archivo HC_3030303030.pdf, página 1, sección Hoja de atención de urgencias (hora 08:15).»</div>
-        <figcaption class="note">Ejemplo con datos ficticios. Ilustra el método, no es un resultado.</figcaption>
-      </figure>
-    </div>
-  </section>
+          <div class="fp-side">
+            <span class="lbl">Lo hace: Glosafy</span>
+            <p>El motor lee la glosa tal como llega de la EPS, en Excel, CSV o JSON: el motivo, el valor y el servicio objetado. Cuenta el plazo en días hábiles con los festivos y dice en qué parte de la historia clínica hay que buscar.</p>
+            <button class="btn btn-ghost fp-next" type="button" data-next="1">Siguiente paso <svg class="ico"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
 
-  <section aria-labelledby="problema">
-    <div class="wrap">
-      <p class="eyebrow">El problema</p>
-      <h2 id="problema">Cada glosa es plata congelada. Y casi siempre se pierde por lo mismo.</h2>
-      <p class="lead">Con cientos de glosas al mes, ningún equipo de cuentas médicas alcanza a defenderlas todas, a tiempo y con la prueba exacta.</p>
-      <div class="fails">
-        <article class="fail"><h3>Respuestas fuera de plazo</h3><p>Un día tarde puede costar la glosa.</p><p class="fix">Calculamos los días hábiles exactos y marcamos en rojo lo que está por vencer.</p></article>
-        <article class="fail"><h3>Glosas extemporáneas sin alegar</h3><p>La EPS glosó tarde y nadie lo dijo.</p><p class="fix">Revisamos el plazo de cada glosa y respondemos por términos.</p></article>
-        <article class="fail"><h3>Respuestas sin folio</h3><p>Una respuesta genérica casi siempre se ratifica.</p><p class="fix">Cada prueba documental cita archivo, página y, cuando el documento la trae, fecha y hora.</p></article>
-        <article class="fail"><h3>Tarifas bien cobradas, aceptadas</h3><p>Se entrega plata que sí se podía defender.</p><p class="fix">Cruzamos cada cobro con la tarifa del contrato.</p></article>
-        <article class="fail"><h3>"Falta soporte" que sí estaba</h3><p>El documento existe, pero nadie lo encontró a tiempo.</p><p class="fix">Leemos toda la historia clínica y ubicamos documento y firma.</p></article>
+        <button class="pipe-step" type="button" id="fs-2" aria-expanded="false" aria-controls="fp-2" style="--c:2">
+          <span class="n">2</span><span class="who">Glosafy</span><span class="t">Cruza con la historia clínica</span>
+          <span class="p">Cruza la glosa con la factura, el RIPS y la historia, y se queda solo con el período objetado.</span>
+        </button>
+        <div class="flow-panel" id="fp-2" role="region" aria-labelledby="fs-2">
+          <div class="fp-doc">
+            <div class="row"><b>Cruce de la glosa con la historia</b><span class="chip blue">Estancia general</span></div>
+            <div class="kv"><span>Servicio glosado</span><b>2 días de estancia general</b></div>
+            <div class="kv"><span>Estancia cobrada</span><b>13 al 19 de agosto</b></div>
+            <div class="kv"><span>Historia recibida</span><b>HC.pdf · 7 folios</b></div>
+            <div class="kv"><span>Registros del período</span><b>6 evoluciones</b></div>
+          </div>
+          <div class="fp-side">
+            <span class="lbl">Lo hace: Glosafy</span>
+            <p>El motor cruza la glosa con la factura, el RIPS y la historia clínica: identifica el servicio que la EPS objeta y revisa solo los días cobrados de ese servicio. Nadie tiene que leer la historia entera.</p>
+            <button class="btn btn-ghost fp-next" type="button" data-next="2">Siguiente paso <svg class="ico"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <button class="pipe-step" type="button" id="fs-3" aria-expanded="false" aria-controls="fp-3" style="--c:3">
+          <span class="n">3</span><span class="who">Glosafy</span><span class="t">Halla el registro original</span>
+          <span class="p">Ubica el texto exacto que el médico dejó en su momento: fecha, hora, folio y firma.</span>
+        </button>
+        <div class="flow-panel" id="fp-3" role="region" aria-labelledby="fs-3">
+          <div class="fp-doc">
+            <div class="row"><b>Registro original · historia clínica</b><span class="chip green">Anterior a la glosa</span></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>Folio 3 · 16 de agosto, 08:00<br><span class="lit">fiebre de 38.7 C con escalofrios. Hemocultivos de control.</span></span></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>Folio 3 · 17 de agosto, 08:00<br><span class="lit">ecografia renal sin absceso. Febricula de 38.1 C. PCR 96 mg/L.</span></span></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>Folio 3 · 18 de agosto, 08:00<br><span class="lit">afebril 24 horas. PCR 41 mg/L. Hemocultivos de control negativos.</span></span></div>
+            <div class="kv"><span>Firma del folio</span><b>Médico tratante, 19 de agosto</b></div>
+            <div class="kv"><span>Glosa formulada</span><b>25 de septiembre</b></div>
+          </div>
+          <div class="fp-side">
+            <span class="lbl">Lo hace: Glosafy</span>
+            <p>El motor ubica el texto exacto que el médico dejó en su momento, con fecha, hora, folio y firma, y comprueba que se escribió antes de la glosa. Aquí, la fiebre del día 7 y su seguimiento ya estaban registrados.</p>
+            <p class="small">Si un registro se firmó el día de la glosa o después, no se usa como prueba y el equipo recibe el aviso. En las glosas médicas, el médico auditor revisa estos registros y firma su concepto.</p>
+            <button class="btn btn-ghost fp-next" type="button" data-next="3">Siguiente paso <svg class="ico"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+
+        <button class="pipe-step" type="button" id="fs-4" aria-expanded="false" aria-controls="fp-4" style="--c:4">
+          <span class="n">4</span><span class="who is-green">Facturación</span><span class="t">Responde a la EPS</span>
+          <span class="p">Recibe la respuesta con los registros originales citados; su IPS firma y radica. Seguimos el caso hasta el pago.</span>
+        </button>
+        <div class="flow-panel" id="fp-4" role="region" aria-labelledby="fs-4">
+          <div class="fp-doc">
+            <div class="row"><b>Respuesta a la EPS · factura FEV4004</b><span class="chip green">Para firma</span></div>
+            <div class="kv"><span>Glosa</span><b>No se acepta · $665.000</b></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>Evoluciones originales del 14 al 19 de agosto<br>HC.pdf · folio 3, firmado el 19 de agosto</span></div>
+            <div class="cite"><svg class="ico"><use href="#i-check"/></svg><span>Concepto del médico auditor<br>Pertinencia de la estancia</span></div>
+            <div class="kv"><span>Historia clínica</span><b>Sin cambios</b></div>
+          </div>
+          <div class="fp-side">
+            <span class="lbl is-green">Lo hace: facturación de su IPS</span>
+            <p>Facturación recibe la respuesta armada, con cada registro original citado, sin pedirle nada nuevo al médico. Su IPS la firma y la radica dentro del plazo, y Glosafy sigue el caso hasta que la plata llega.</p>
+            <a class="btn btn-primary" href="#contacto" data-interes="Demostración">Agendar demostración <svg class="ico"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section class="mint" id="servicios" aria-labelledby="servicios-t">
-    <div class="wrap">
-      <p class="eyebrow">Servicios</p>
-      <h2 id="servicios-t">Un motor, dos servicios</h2>
-      <div class="services">
-        <article class="service dark">
-          <p class="eyebrow">Para empezar</p>
-          <h3>Recuperación a éxito</h3>
-          <p>Tomamos sus glosas, armamos la defensa con prueba y acompañamos la conciliación con la EPS. Cobramos sobre lo que se recupere.</p>
-        </article>
-        <article class="service light">
-          <p class="eyebrow">Para no volver a perder</p>
-          <h3>Filtro antes de radicar</h3>
-          <p>Cada factura pasa por el motor antes de enviarla a la EPS: semáforo verde, amarillo o rojo, y qué corregir.</p>
-        </article>
+    <div class="compare" data-reveal>
+      <div class="cmp-row cmp-head" aria-hidden="true"><div>Tema</div><div>Antes: revisión manual</div><div class="yes">Con Glosafy</div></div>
+      <div class="cmp-row"><div class="cmp-topic">Plazos</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Se cuentan a mano o en Excel. Una respuesta tarde se pierde.</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>Días hábiles con festivos, calculados solos, y un aviso diario de lo que vence.</div></div>
+      <div class="cmp-row"><div class="cmp-topic">Glosas que llegan tarde</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Se discuten por el fondo, aunque la EPS glosó fuera de plazo.</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>Se detectan y se responden por términos, con el conteo día por día.</div></div>
+      <div class="cmp-row"><div class="cmp-topic">La historia clínica</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Alguien busca entre cientos de folios la nota que sirve, si alcanza el tiempo.</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>El motor halla el registro original del período objetado: fecha, hora, folio y texto.</div></div>
+      <div class="cmp-row"><div class="cmp-topic">Lo escrito después</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Con el afán, se le pide al médico que escriba algo nuevo para sostener la respuesta.</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>Solo cuenta lo que ya estaba escrito antes de la glosa. Lo firmado después no se cita.</div></div>
+      <div class="cmp-row"><div class="cmp-topic">Facturación y médicos</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Facturación persigue al médico por correo y el plazo se va en esperas.</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>Facturación tiene la prueba sin sacar al médico del turno. Cada caso dice qué falta y cuándo vence.</div></div>
+      <div class="cmp-row"><div class="cmp-topic">La prueba</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Respuestas genéricas: «adjuntamos los soportes».</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>Cada prueba con archivo, página y hora. Si una cita no se comprueba, la respuesta no sale.</div></div>
+      <div class="cmp-row"><div class="cmp-topic">Antes de radicar</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Los errores de la factura se descubren cuando la EPS glosa.</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>41 reglas revisan cada factura antes de que salga, con qué corregir y cuánto vale.</div></div>
+      <div class="cmp-row"><div class="cmp-topic">Después de responder</div><div class="cmp-no"><svg class="ico"><use href="#i-x"/></svg>Nadie confirma si la plata llegó completa.</div><div class="cmp-yes"><svg class="ico"><use href="#i-check"/></svg>Cada caso se sigue hasta el pago y se compara con lo pactado en el contrato.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec band" id="casos" aria-labelledby="casos-t">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="lbl">Casos reales</p>
+      <h2 id="casos-t">Probado con casos públicos de desenlace conocido</h2>
+      <p>Antes de ofrecer el servicio pusimos el motor frente a casos reales, analizados como si fuera la fecha de cada caso. No fueron clientes nuestros: son fuentes públicas.</p>
+    </div>
+    <div class="cases">
+      <article class="case" data-reveal>
+        <span class="lbl is-plain">Hospital Mental de Antioquia · Cajacopi EPS</span>
+        <div class="stat"><strong>279</strong><span>días hábiles tarde llegó la glosa</span></div>
+        <p>La EPS glosó la factura FE 980085 más de un año después de radicada. El hospital la aceptó y perdió $707.727; su propia auditoría lo señaló como un error. Con Glosafy, esa glosa sale marcada como extemporánea, con el conteo día por día, y se responde por términos.</p>
+        <p class="src">Fuente: <a href="https://homo.gov.co/wp-content/uploads/2021/11/Informe-Auditoria-Glosas-y-Devoluciones.pdf" rel="noopener" target="_blank">informe de auditoría de control interno del hospital</a>, 16 de junio de 2021.</p>
+      </article>
+      <article class="case" data-reveal style="--d:1">
+        <span class="lbl is-plain">Hospital Erasmo Meoz · Comparta EPS-S</span>
+        <div class="stat"><strong>$402 M</strong><span>que el hospital ganó ante el Tribunal</span></div>
+        <p>La EPS retenía el pago alegando $208 millones en glosas en trámite. El Tribunal le dio la razón al hospital: la EPS no probó sus glosas ni pagó el anticipo del 50 % que exige la ley. Esos dos argumentos quedaron como reglas del motor, para validarlos con el abogado en cada caso.</p>
+        <p class="src">Fuente: <a href="https://tribunalsuperiordecucuta.gov.co/wp-content/uploads/2024/01/Sen-Rad-54001315300620170011503-Civil-MP-Giovanna-Carreno.pdf" rel="noopener" target="_blank">sentencia del Tribunal Superior de Cúcuta</a>, 27 de abril de 2021.</p>
+      </article>
+    </div>
+    <div class="facts" data-reveal>
+      <div class="fact"><strong>+500</strong><span>pruebas automáticas que se corren con cada cambio</span></div>
+      <div class="fact"><strong>41</strong><span>reglas que revisan cada factura antes de radicar</span></div>
+      <div class="fact"><strong>9</strong><span>fallas encontradas con casos reales y corregidas antes de salir</span></div>
+      <div class="fact"><strong>14 de 14</strong><span>citas comprobadas contra el documento en el caso de demostración</span></div>
+    </div>
+    <p class="note" data-reveal>Cifras del sistema a diciembre de 2026. Todavía no publicamos tasas de recuperación: las mediremos con las primeras IPS y las mostraremos con su fuente.</p>
+  </div>
+</section>
+
+<section class="sec" id="transparencia" aria-labelledby="tr-t">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="lbl">Transparencia</p>
+      <h2 id="tr-t">Qué cobramos, qué no hacemos y cómo cuidamos los datos</h2>
+    </div>
+    <div class="trio">
+      <div class="col" data-reveal>
+        <h3>Solo cobramos sobre lo recuperado</h3>
+        <div class="price"><strong>9,5 %</strong><span>glosas administrativas y de plazos</span></div>
+        <div class="price"><strong>11 %</strong><span>glosas de pertinencia médica, con concepto de un médico auditor</span></div>
+        <div class="price"><strong>10,5 %</strong><span>lo que se recupera en conciliación</span></div>
+        <p class="small">Más IVA, solo sobre lo que la EPS reconoce. Sin anticipos ni mensualidad. Mínimo $15.000 por glosa, nunca más del 20 % de lo recuperado en ella. El diagnóstico es gratis.</p>
+      </div>
+      <div class="col" data-reveal style="--d:1">
+        <h3>Lo que no hacemos</h3>
+        <ul class="list no">
+          <li><svg class="ico"><use href="#i-x"/></svg>Prometer un porcentaje de recuperación antes de ver sus glosas.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Radicar algo ante la EPS sin la firma de su IPS.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg><span><b>Alterar la historia clínica.</b> Nunca la modificamos ni le agregamos nada.</span></li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Crear notas a posteriori ni pedirle al médico que escriba algo nuevo para responder una glosa.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Cambiar fechas, completar o firmar después un registro pasado.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Recibir historias clínicas por correo o WhatsApp.</li>
+          <li><svg class="ico"><use href="#i-x"/></svg>Usar inteligencia artificial sobre historias clínicas sin su autorización escrita.</li>
+        </ul>
+        <p class="small">Auditamos y cruzamos solo lo que ya existe en la historia clínica, para respaldar el cobro legítimo ante la EPS. Si un registro se firmó el día de la glosa o después, el sistema no lo usa como prueba.</p>
+      </div>
+      <div class="col" data-reveal style="--d:2">
+        <h3>Los datos de sus pacientes</h3>
+        <ul class="list yes">
+          <li><svg class="ico"><use href="#i-shield"/></svg>Solo médicos con ReTHUS vigente ven la historia clínica.</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Cada consulta queda registrada: quién, qué caso y cuándo.</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Clave y código del celular para entrar; lo sensible, cifrado.</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Borrado automático 90 días después de cerrar el caso.</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Acuerdo de datos firmado antes de recibir una sola historia (Ley 1581 de 2012).</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="como-funciona" aria-labelledby="como-t">
-    <div class="wrap">
-      <p class="eyebrow">Cómo funciona</p>
-      <h2 id="como-t">De la glosa al pago, en cinco pasos</h2>
-      <ol class="steps">
-        <li><h3>Recibimos sus glosas</h3><p>Listado, contratos con las EPS y soportes, por un enlace exclusivo de su clínica.</p></li>
-        <li><h3>El motor dictamina</h3><p>Clasifica cada glosa, revisa plazos y tarifas, y busca la prueba.</p></li>
-        <li><h3>Revisión humana</h3><p>Un auditor aprueba cada respuesta. La pertinencia la firma un médico auditor.</p></li>
-        <li><h3>Su clínica firma</h3><p>Recibe las respuestas listas para firmar, antes del vencimiento.</p></li>
-        <li><h3>Conciliamos</h3><p>Vamos a la mesa con la EPS con un expediente armado.</p></li>
-      </ol>
+<section class="sec band" id="calculadora" aria-labelledby="calc-t">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <p class="lbl">Calculadora de impacto</p>
+      <h2 id="calc-t">¿Cuánta plata está en juego en sus glosas?</h2>
+      <p>Ponga sus cifras. Es una estimación con sus propios supuestos; la cifra real sale del diagnóstico gratis con su listado.</p>
     </div>
-  </section>
-
-  <section class="dark" aria-labelledby="prueba-t">
-    <div class="wrap">
-      <p class="eyebrow">Prueba verificable</p>
-      <h2 id="prueba-t">Sin prueba verificada, la respuesta no sale</h2>
-      <blockquote class="quote">«La firma del profesional consta en el archivo HC_3030303030.pdf, página 1, sección Hoja de atención de urgencias (fecha 2026-08-03, hora 08:15).»<small>Ejemplo de cita generada por el motor · datos ficticios</small></blockquote>
-      <div class="proof-grid">
-        <div><h3>Cita exacta</h3><p>Archivo, página y sección en cada prueba documental, con fecha y hora cuando el documento las trae. Si una cita no se puede comprobar, el sistema bloquea la respuesta.</p></div>
-        <div><h3>Glosa fuera de plazo</h3><p>Si la EPS glosó tarde, se responde por términos, citando la radicación y la fecha de la glosa.</p></div>
-        <div><h3>Documentos íntegros</h3><p>Cada documento queda con huella digital. Si alguien lo altera, se detecta.</p></div>
+    <div class="calc" data-reveal>
+      <form class="calc-in" id="calc" onsubmit="return false" aria-label="Datos de su IPS">
+        <div class="field">
+          <div class="field-top"><label for="c-fact">Facturación radicada al mes</label></div>
+          <div class="money"><span>$</span><input id="c-fact" type="text" inputmode="numeric" autocomplete="off" value="500.000.000" aria-describedby="c-fact-h"></div>
+          <input type="range" id="c-fact-r" min="50000000" max="5000000000" step="10000000" value="500000000" aria-label="Facturación radicada al mes">
+          <small id="c-fact-h">Lo que su IPS radica ante las EPS en un mes, en pesos.</small>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="c-glo">Porcentaje que le glosan</label><output for="c-glo" id="c-glo-o">10 %</output></div>
+          <input type="range" id="c-glo" min="1" max="30" step="0.5" value="10">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="c-per">De lo glosado, ¿qué parte se pierde hoy?</label><output for="c-per" id="c-per-o">35 %</output></div>
+          <input type="range" id="c-per" min="0" max="100" step="1" value="35" aria-describedby="c-per-h">
+          <small id="c-per-h">Glosas aceptadas, respuestas tardías o sin prueba.</small>
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="c-rec">Su supuesto: ¿qué parte de eso se recupera?</label><output for="c-rec" id="c-rec-o">30 %</output></div>
+          <input type="range" id="c-rec" min="0" max="100" step="1" value="30" aria-describedby="c-rec-h">
+          <small id="c-rec-h">Este número es suyo, no una promesa nuestra. El diagnóstico lo mide con su listado.</small>
+        </div>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <div class="out-row"><span>Glosado al año</span><b id="o-glo">$0</b></div>
+        <div class="out-row"><span>Hoy se pierde al año</span><b id="o-per">$0</b></div>
+        <div class="out-row"><span>Recuperable con su supuesto</span><b id="o-rec">$0</b></div>
+        <div class="out-row minus"><span>Honorario Glosafy, máximo (11 % + IVA)</span><b id="o-hon">$0</b></div>
+        <div class="out-big"><span>Neto estimado para su IPS al año</span><strong id="o-net">$0</strong></div>
+        <p class="small">Si no se recupera nada, no paga nada. El honorario se calcula con la tarifa más alta para no quedarnos cortos.</p>
+        <a class="btn btn-primary" href="#contacto" data-interes="Diagnóstico gratis">Pedir diagnóstico gratis <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="seguridad" aria-labelledby="seg-t">
-    <div class="wrap">
-      <p class="eyebrow">Seguridad y datos</p>
-      <h2 id="seg-t">Sus datos y sus pacientes, protegidos</h2>
-      <div class="trust">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><p>Contrato y anexo de tratamiento de datos (Ley 1581 de 2012) antes de recibir historias clínicas.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><p>La inteligencia artificial solo recibe las páginas necesarias, y solo con el acuerdo firmado.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><p>Revisión humana en cada respuesta. La pertinencia la firma un médico auditor.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><p>Huella digital de cada documento y bitácora de cada decisión.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><p>Su clínica firma y radica: nada sale sin su aprobación.</p></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p>Control de plazos: se marca en rojo lo que está por vencer. Meta: cero respuestas vencidas.</p></div>
+<section class="sec" id="contacto" aria-labelledby="ct-t">
+  <div class="wrap contact">
+    <div data-reveal>
+      <p class="lbl">Contacto</p>
+      <h2 id="ct-t" style="margin-top:16px">Agende una demostración para su clínica</h2>
+      <p style="margin-top:16px;font-size:19px;color:var(--muted);max-width:46ch">Le mostramos la consola con casos de demostración en 20 minutos. Si le sirve, empezamos con su diagnóstico gratis.</p>
+      <div class="quick">
+                <a class="btn btn-ghost" id="q-agenda" href="mailto:hola@glosafy.com?subject=Agendar%20videollamada%20con%20Glosafy"><svg class="ico"><use href="#i-video"/></svg>Agendar videollamada</a>
+        <a class="btn btn-ghost" href="mailto:hola@glosafy.com"><svg class="ico"><use href="#i-mail"/></svg>hola@glosafy.com</a>
       </div>
     </div>
-  </section>
-
-  <section class="mint" id="herramientas" aria-labelledby="herr-t">
-    <div class="wrap">
-      <p class="eyebrow">Herramientas gratis</p>
-      <h2 id="herr-t">Para su equipo de cuentas médicas</h2>
-      <p class="lead">Funcionan dentro de su navegador: no envían ni guardan ningún dato.</p>
-      <div class="tools">
-        <a class="tool" href="/herramientas/calculadora"><h3>Calculadora de plazos</h3><p>¿La EPS glosó fuera de plazo? ¿Hasta cuándo puede responder? En días hábiles, con festivos.</p></a>
-        <a class="tool" href="/herramientas/validador-rips"><h3>Validador de RIPS</h3><p>Revise su RIPS antes de enviarlo, con las reglas que más rechazan.</p></a>
-        <a class="tool" href="/herramientas/costo-glosas"><h3>¿Cuánto le cuestan las glosas?</h3><p>Lo que pierde su clínica al año por glosas y por esperar el pago.</p></a>
-        <a class="tool" href="/herramientas/guia-glosas"><h3>Guía de respuesta</h3><p>Cómo responder cada tipo de glosa, con qué prueba y cómo evitarla.</p></a>
+    <form class="form" id="form" novalidate data-reveal style="--d:1" aria-label="Solicitar una demostración">
+      <div>
+        <label for="f-nombre">Su nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre">
+        <span class="err" id="e-nombre"></span>
       </div>
-    </div>
-  </section>
-
-  <section class="cta" id="contacto" aria-labelledby="contacto-t">
-    <div class="wrap">
-      <p class="eyebrow eyebrow-light">Contacto</p>
-      <h2 id="contacto-t">Conversemos 20 minutos sobre sus glosas</h2>
-      <p class="lead">Cuéntenos cómo las manejan hoy en su clínica. Sin compromiso.</p>
-      <p class="lead small-note">Por favor, no envíe datos de pacientes por correo.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:hola@glosafy.com?subject=Conversaci%C3%B3n%20sobre%20glosas">Escribir a hola@glosafy.com</a>
+      <div>
+        <label for="f-ips">Clínica u hospital</label>
+        <input id="f-ips" name="ips" type="text" autocomplete="organization" required aria-describedby="e-ips">
+        <span class="err" id="e-ips"></span>
       </div>
-    </div>
-  </section>
+      <div>
+        <label for="f-contacto">WhatsApp o correo</label>
+        <input id="f-contacto" name="contacto" type="text" inputmode="email" autocomplete="email" required aria-describedby="e-contacto">
+        <span class="err" id="e-contacto"></span>
+      </div>
+      <input type="hidden" name="interes" id="f-interes" value="Demostración">
+      <button class="btn btn-primary" type="submit">Solicitar demostración</button>
+      <p class="ok-msg" role="status" id="f-ok">Se abrió su correo con la solicitud lista: solo tiene que enviarla. Si no se abrió, escríbanos a <a href="mailto:hola@glosafy.com">hola@glosafy.com</a>.</p>
+      <p class="small">Esta página no guarda sus datos: la solicitud sale desde su propio correo hacia hola@glosafy.com.</p>
+    </form>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer">
+<footer class="foot">
   <div class="wrap">
-    <span>© 2026 Glosafy · Bogotá, Colombia</span>
-    <span><a href="/herramientas/">Herramientas gratis</a> · Este sitio no usa cookies ni rastreo · <a href="privacidad.html">Privacidad y uso de IA</a></span>
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#inicio" aria-label="Glosafy, inicio"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F52BA"/><path d="M20 18h17l9 9v19a2 2 0 0 1-2 2H20a2 2 0 0 1-2-2V20a2 2 0 0 1 2-2z" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><path d="M25 35l5 5 10-11" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Glosafy</a>
+        <p style="margin-top:12px;max-width:40ch">Recuperación y prevención de glosas para IPS de Colombia.</p>
+      </div>
+      <div>
+        <h3>Glosafy</h3>
+        <ul><li><a href="#modulos">Módulos</a></li><li><a href="#como">Cómo trabajamos</a></li><li><a href="#casos">Casos</a></li><li><a href="#transparencia">Transparencia</a></li><li><a href="#calculadora">Calculadora</a></li></ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul><li><a href="mailto:hola@glosafy.com">hola@glosafy.com</a></li><li><a href="#contacto">Agendar demostración</a></li><li><a href="/herramientas/">Herramientas gratis</a></li><li><a href="/privacidad">Privacidad</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="year">2026</span> Glosafy. Todos los derechos reservados.</span>
+      <span>Tratamiento de datos personales conforme a la Ley 1581 de 2012. <a href="/privacidad">Política de privacidad</a>.</span>
+    </div>
   </div>
 </footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+  <div class="modal-panel">
+    <div class="modal-bar wrap">
+      <span class="lbl" id="m-cat">Módulo</span>
+      <button class="m-close" type="button" id="m-close"><svg class="ico"><use href="#i-x"/></svg>Cerrar</button>
+    </div>
+    <div class="modal-body wrap">
+      <div class="m-head">
+        <h2 id="m-title"><span class="mask"><span class="mi" id="m-title-t"></span></span></h2>
+        <p class="m-lead"><span class="mask"><span class="mi" style="--i:2" id="m-lead"></span></span></p>
+      </div>
+      <figure class="m-fig">
+        <div class="ink"><img id="m-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" width="1200" height="750"></div>
+        <figcaption id="m-cap"></figcaption>
+      </figure>
+      <div class="m-metrics" id="m-metrics"></div>
+      <div class="m-steps" style="--i:5">
+        <h3>Cómo funciona</h3>
+        <ol id="m-steps"></ol>
+      </div>
+      <div class="m-cta" style="--i:6">
+        <p>¿Quiere verlo con sus propias facturas?</p>
+        <a class="btn btn-primary" href="#contacto" id="m-go">Agendar demostración para mi clínica</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const CONFIG = {
+    correo: "hola@glosafy.com",
+    whatsapp: "",   // número con indicativo, solo dígitos, por ejemplo "573001234567"
+    agenda: ""      // enlace de agenda (Calendly, Google Calendar…); vacío = se pide por correo
+  };
+
+  const MODS = {
+    filtro: {
+      cat: "Antes de radicar", title: "Filtro antes de radicar",
+      lead: "Cada factura pasa por el motor antes de salir. Cruza la factura, el RIPS, el contrato, las autorizaciones y los soportes, y le dice qué corregir y cuánto vale.",
+      metrics: [["41", "reglas de revisión por cada factura", "Dato del sistema", ""], ["4", "cruces por servicio: factura y RIPS, tarifa y contrato, orden e historia, diagnóstico y pertinencia", "Dato del sistema", ""], ["18", "hallazgos en una factura de demostración, con $3.309.800 en riesgo", "Caso de demostración", "is-amber"]],
+      steps: ["Recibe la factura electrónica, el RIPS y los soportes, antes de radicar.", "Cruza cada servicio facturado contra el contrato, las órdenes y la historia.", "Marca cada hallazgo con su valor, la evidencia y qué hacer.", "Su equipo corrige y la factura sale en verde, lista para radicar."],
+      img: "/img/filtro.jpg", w: 1000, h: 625, alt: "Consola de Glosafy: cola de facturas con su semáforo y una factura en rojo con su matriz de coherencia", cap: "Captura real de la consola · factura de demostración FEV2002"
+    },
+    defensa: {
+      cat: "Defensa de glosas", title: "Respuesta a glosas con prueba exacta",
+      lead: "Para cada glosa, el motor lee el motivo de la EPS, cuenta los plazos y la cruza con la historia clínica tal como quedó escrita: halla el registro original que la desmiente, con fecha, hora, folio y texto. Una persona revisa la respuesta y su IPS la firma.",
+      metrics: [["14 de 14", "citas comprobadas contra el documento en el caso de demostración", "Caso de demostración", "is-amber"], ["0", "citas sin comprobar: si una no se verifica, la respuesta queda bloqueada", "Regla del sistema", ""], ["3 días", "hábiles antes del vencimiento entregamos la respuesta para firma", "Compromiso de servicio", "is-green"]],
+      steps: ["Lee la glosa: motivo, valor, fecha y la norma vigente en la fecha del servicio.", "La cruza con la factura, el RIPS y la historia clínica del período objetado.", "Halla el registro original: fecha, hora, folio y texto. Lo firmado después de la glosa no se usa.", "Un auditor aprueba; su IPS firma y radica. La historia clínica no se toca."],
+      img: "/img/defensa.jpg", w: 1000, h: 764, alt: "Borrador de descargos para una glosa de UCI con el motivo de la EPS, la evidencia clínica citada, el concepto del revisor y las pruebas verificadas", cap: "Captura real · borrador de descargos de un caso ficticio"
+    },
+    pertinencia: {
+      cat: "Pertinencia médica", title: "Pertinencia en urgencias, UCI y hospitalización",
+      lead: "En las glosas de pertinencia, el motor trae solo los registros originales del período que la EPS objeta, con fecha, hora y folio. El concepto lo firma un médico auditor con ReTHUS verificado, sobre lo que ya está en la historia.",
+      metrics: [["$6.303.250", "en tres glosas de un caso ficticio: urgencia, UCI y estancia prolongada", "Caso de demostración", "is-amber"], ["4 notas", "citadas para el ingreso a UCI, una por cada día cobrado", "Caso de demostración", "is-amber"], ["$5.000.000", "desde este valor, una segunda persona firma antes de emitir", "Regla del sistema", ""]],
+      steps: ["Identifica el período objetado: la urgencia, los días de UCI o los días de estancia.", "Extrae solo las evoluciones originales de ese período, con fecha, hora y folio.", "El médico auditor revisa esos registros, escribe su concepto y lo firma.", "El concepto y los registros citados entran juntos a la respuesta."],
+      img: "/img/pertinencia.jpg", w: 1100, h: 479, alt: "Glosa de ingreso a UCI: el motivo de la EPS, las cuatro evoluciones de los días cobrados con archivo, página, fecha y hora, y las pruebas verificadas", cap: "Captura real · glosa de ingreso a UCI de un caso ficticio, con el motivo de la EPS y las notas citadas"
+    },
+    plazos: {
+      cat: "Plazos y alertas", title: "Ningún plazo se vence sin aviso",
+      lead: "Cuenta los días hábiles con los festivos de Colombia, detecta las glosas que la EPS presentó tarde y avisa cada mañana lo que vence y cuánta plata hay en juego.",
+      metrics: [["20 · 15 · 10", "días hábiles para glosar, responder y decidir (Ley 1438 de 2011, art. 57)", "Norma", "is-plain"], ["279", "días hábiles tarde llegó una glosa en un caso público real", "Caso público", "is-green"], ["Diario", "resumen por WhatsApp, correo y calendario", "Función del sistema", ""]],
+      steps: ["Toma las fechas de radicación, de la glosa y de la respuesta.", "Calcula cada plazo en días hábiles, con los festivos.", "Si la EPS glosó tarde, propone responder por términos.", "Cada mañana sale la lista de lo que vence y cuánto vale."],
+      img: "/img/plazos.jpg", w: 1000, h: 397, alt: "Alertas de vencimientos de la consola con nivel, fecha, qué hacer y valor de cada caso", cap: "Captura real · alertas con casos de demostración"
+    },
+    conciliacion: {
+      cat: "Conciliación y cartera", title: "Del levantamiento al pago",
+      lead: "Sigue cada caso hasta que la plata llega: radicación, decisión de la EPS, conciliación, nota crédito y pago, comparado con lo que debía pagar según el contrato.",
+      metrics: [["9 pasos", "del ciclo de cada caso, cada uno con su soporte", "Función del sistema", ""], ["Giro directo", "aplicado a la facturación correcta, e intereses de mora sobre saldos", "Función del sistema", ""], ["Notas crédito", "cruzadas con lo aceptado para encontrar las que se emitieron de más", "Función del sistema", ""]],
+      steps: ["Registra la radicación y arranca el plazo de la EPS.", "Archiva la decisión de la EPS con su soporte escrito.", "Lo ratificado va a conciliación, con su dossier.", "Compara el pago recibido con lo esperado según el contrato."],
+      img: "/img/conciliacion.jpg", w: 1000, h: 625, alt: "Caso de recuperación en la consola: glosado, defendido, aceptado, próximo vencimiento y ciclo del caso", cap: "Captura real · caso de recuperación de demostración"
+    },
+    diagnostico: {
+      cat: "Diagnóstico gratis", title: "Diagnóstico gratis en 24 a 48 horas",
+      lead: "Con el listado de glosas que su IPS ya tiene en Excel, sin datos de pacientes, le mostramos cuánto glosó cada EPS fuera de plazo, qué respuestas salieron tarde y qué se puede pelear todavía.",
+      metrics: [["$0", "cuesta el diagnóstico", "Oferta", "is-green"], ["24 a 48 h", "para entregarle el informe", "Compromiso de servicio", "is-green"], ["0", "datos de pacientes: si vienen en el archivo, se descartan sin leerlos", "Regla del sistema", ""]],
+      steps: ["Firmamos un acuerdo de confidencialidad.", "Le enviamos un enlace de un solo uso para subir su listado.", "El sistema mide plazos, respuestas tardías y causas.", "Le presentamos el informe; si no seguimos, se borra a los 30 días."],
+      img: "/img/diagnostico.jpg", w: 1000, h: 625, alt: "Informe del diagnóstico Nivel 1 de una clínica de demostración", cap: "Informe real del sistema con un listado ficticio de 60 glosas"
+    },
+    casos: {
+      cat: "Casos reales", title: "Probado con casos públicos",
+      lead: "Antes de ofrecer el servicio probamos el motor con casos reales cuyo desenlace ya se conoce. No fueron clientes nuestros: son fuentes públicas.",
+      metrics: [["279", "días hábiles tarde llegó la glosa que el Hospital Mental de Antioquia aceptó (auditoría interna, 2021)", "Caso público", "is-green"], ["$402 M", "que el Hospital Erasmo Meoz ganó ante el Tribunal de Cúcuta (2021)", "Caso público", "is-green"], ["9", "fallas del motor encontradas con estos casos y corregidas", "Dato del sistema", ""]],
+      steps: ["Tomamos el caso público con sus fechas y su desenlace.", "El motor lo analiza como si fuera la fecha del caso.", "Comparamos su conclusión con lo que pasó en la realidad.", "Lo que falla se corrige y queda como prueba automática."],
+      img: "/img/casos.jpg", w: 1000, h: 500, alt: "Calculadora de plazos con las fechas del caso: la EPS podía glosar hasta el 9 de septiembre de 2019 y la glosa llegó 279 días hábiles tarde", cap: "Las fechas del caso del Hospital Mental de Antioquia en nuestra calculadora de plazos"
+    }
+  };
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const html = document.documentElement;
+  const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let reduce = mqReduce.matches;
+  html.classList.add("js");
+  if (!reduce) html.classList.add("anim");
+  mqReduce.addEventListener?.("change", (e) => { reduce = e.matches; html.classList.toggle("anim", !reduce); render(); });
+
+  /* ---------- Navegación ---------- */
+  const nav = $("#nav"), menuBtn = $(".menu-btn");
+  const onScroll = () => nav.classList.toggle("is-scrolled", scrollY > 8);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  menuBtn.addEventListener("click", () => {
+    const open = !nav.classList.contains("is-open");
+    nav.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Cerrar el menú" : "Abrir el menú");
+  });
+  $$("#menu a").forEach((a) => a.addEventListener("click", () => { nav.classList.remove("is-open"); menuBtn.setAttribute("aria-expanded", "false"); }));
+  $("#year").textContent = String(new Date().getFullYear());
+
+  /* ---------- Estante 3D ---------- */
+  const stage = $("#shelf"), track = $(".track", stage), cards = $$(".card", track), N = cards.length;
+  const tabs = $$(".tab"), status = $("#shelf-status"), explore = $(".explore", stage);
+  let pos = 0, vel = 0, target = 0, raf = 0, current = -1;
+  let dragging = false, moved = false, startX = 0, startPos = 0, lastX = 0, lastT = 0, flick = 0;
+  const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+  const geo = {};
+
+  function measure() {
+    const cs = getComputedStyle(stage);
+    geo.cw = parseFloat(cs.getPropertyValue("--cw")) || cards[0].offsetWidth;
+    geo.mobile = innerWidth < 768;
+    geo.sp = geo.mobile ? geo.cw * 0.9 : geo.cw * 0.84;
+  }
+  const wrapD = (d) => ((((d + N / 2) % N) + N) % N) - N / 2;
+  const indexOf = (p) => ((Math.round(p) % N) + N) % N;
+
+  function render() {
+    for (let i = 0; i < N; i++) {
+      const d = wrapD(i - pos), a = Math.abs(d), s = Math.sign(d), near = Math.min(a, 1);
+      const x = a <= 1 ? d * geo.sp : s * (geo.sp + (a - 1) * geo.sp * 0.6);
+      let z, ry, rx;
+      if (reduce) { z = 0; ry = 0; rx = 0; }
+      else {
+        z = -a * 170 + (1 - near) * 110;
+        ry = -s * near * (geo.mobile ? 26 : 36) + (1 - near) * -4.5;
+        rx = (1 - near) * 1.5;
+        if (a < 0.5) { ry += tilt.x * (1 - a * 2); rx += tilt.y * (1 - a * 2); }
+      }
+      const sc = 1 - Math.min(a, 3) * 0.035;
+      const op = a > 2.6 ? Math.max(0, 1 - (a - 2.6) * 1.4) : 1;
+      const c = cards[i];
+      c.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      c.style.opacity = op.toFixed(3);
+      c.style.zIndex = String(100 - Math.round(a * 10));
+      c.style.visibility = op <= 0.01 ? "hidden" : "visible";
+      const act = a < 0.5;
+      if (act !== c.classList.contains("is-active")) {
+        c.classList.toggle("is-active", act);
+        c.tabIndex = act ? 0 : -1;
+      }
+    }
+    const idx = indexOf(pos);
+    if (idx !== current) {
+      current = idx;
+      tabs.forEach((t, k) => { t.setAttribute("aria-selected", String(k === idx)); t.tabIndex = k === idx ? 0 : -1; });
+      status.textContent = `Módulo ${idx + 1} de ${N} · ${MODS[cards[idx].dataset.id].title}`;
+    }
+    stage.classList.toggle("is-moving", dragging || Math.abs(target - pos) > 0.08);
+  }
+
+  function loop() {
+    raf = 0;
+    if (!dragging) {
+      if (reduce) { pos = target; vel = 0; }
+      else {
+        vel += (target - pos) * 0.085;
+        vel *= 0.74;
+        pos += vel;
+        if (Math.abs(target - pos) < 0.0005 && Math.abs(vel) < 0.0005) { pos = target; vel = 0; }
+      }
+    }
+    tilt.x += (tilt.tx - tilt.x) * 0.12;
+    tilt.y += (tilt.ty - tilt.y) * 0.12;
+    render();
+    if (dragging || pos !== target || Math.abs(tilt.tx - tilt.x) > 0.02 || Math.abs(tilt.ty - tilt.y) > 0.02) raf = requestAnimationFrame(loop);
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  function goIndex(k) {
+    const base = Math.round(target), cur = indexOf(base);
+    let diff = k - cur;
+    if (diff > N / 2) diff -= N;
+    if (diff < -N / 2) diff += N;
+    target = base + diff; kick();
+  }
+  const step = (n) => { target = Math.round(target) + n; kick(); };
+  const focusActive = () => setTimeout(() => cards[indexOf(target)].focus({ preventScroll: true }), reduce ? 0 : 260);
+
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest(".explore")) return;
+    dragging = true; moved = false; startX = lastX = e.clientX; startPos = pos; lastT = performance.now(); flick = 0;
+    tilt.tx = tilt.ty = 0; kick();
+  });
+  addEventListener("pointermove", (e) => {
+    if (dragging) {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 6) moved = true;
+      pos = startPos - dx / geo.sp;
+      const now = performance.now();
+      flick = (e.clientX - lastX) / Math.max(1, now - lastT);
+      lastX = e.clientX; lastT = now;
+      target = pos; kick();
+      return;
+    }
+    if (e.pointerType !== "mouse" || reduce) return;
+    const c = cards[indexOf(pos)], r = c.getBoundingClientRect();
+    const inside = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+    tilt.tx = inside ? ((e.clientX - (r.left + r.width / 2)) / r.width) * 12 : 0;
+    tilt.ty = inside ? -((e.clientY - (r.top + r.height / 2)) / r.height) * 9 : 0;
+    kick();
+  }, { passive: true });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    const fling = Math.max(-2, Math.min(2, (-flick * 220) / geo.sp));
+    target = Math.round(pos + fling); kick();
+  };
+  addEventListener("pointerup", endDrag);
+  addEventListener("pointercancel", endDrag);
+  stage.addEventListener("pointerleave", () => { tilt.tx = tilt.ty = 0; kick(); });
+
+  let wheelTimer = 0;
+  stage.addEventListener("wheel", (e) => {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 1) return;
+    e.preventDefault();
+    pos += e.deltaX / geo.sp; target = pos; kick();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => { target = Math.round(pos); kick(); }, 140);
+  }, { passive: false });
+
+  cards.forEach((c, i) => {
+    c.addEventListener("click", () => {
+      if (moved) { moved = false; return; }
+      if (c.classList.contains("is-active")) openModal(c);
+      else goIndex(i);
+    });
+    c.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(c); }
+    });
+  });
+  stage.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); focusActive(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); focusActive(); }
+  });
+  explore.addEventListener("click", () => openModal(cards[indexOf(target)]));
+  $$(".shelf-ctrl button").forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.step))));
+  tabs.forEach((t, k) => {
+    t.addEventListener("click", () => goIndex(k));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const n = (k + (e.key === "ArrowRight" ? 1 : -1) + N) % N;
+      tabs[n].focus(); goIndex(n);
+    });
+  });
+  addEventListener("resize", () => { measure(); render(); });
+  measure(); render();
+
+  /* ---------- Detalle del módulo ---------- */
+  const modal = $("#modal"), panel = $(".modal-panel", modal), closeBtn = $("#m-close");
+  const main = $("main"), header = $("header"), footer = $("footer");
+  let lastCard = null, closing = false;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+  function fill(m) {
+    $("#m-cat").textContent = m.cat;
+    $("#m-title-t").textContent = m.title;
+    $("#m-lead").textContent = m.lead;
+    const img = $("#m-img");
+    img.src = m.img; img.alt = m.alt; img.width = m.w; img.height = m.h;
+    $("#m-cap").textContent = m.cap;
+    $(".modal-body", modal).classList.toggle("is-wide", m.w / m.h > 2.2);
+    $("#m-metrics").innerHTML = m.metrics.map(([v, d, src, tone], i) =>
+      `<div class="metric" style="--i:${i + 2}"><strong>${esc(v)}</strong><span class="d">${esc(d)}</span><span class="lbl ${tone}">${esc(src)}</span></div>`).join("");
+    $("#m-steps").innerHTML = m.steps.map((s) => `<li>${esc(s)}</li>`).join("");
+  }
+  const insetOf = (r) => `inset(${Math.max(0, r.top)}px ${Math.max(0, innerWidth - r.right)}px ${Math.max(0, innerHeight - r.bottom)}px ${Math.max(0, r.left)}px round 22px)`;
+
+  function openModal(card) {
+    if (!card || !modal.hidden) return;
+    lastCard = card;
+    fill(MODS[card.dataset.id]);
+    const r = card.getBoundingClientRect();
+    modal.hidden = false; html.classList.add("modal-open");
+    [main, header, footer].forEach((el) => (el.inert = true));
+    panel.scrollTop = 0;
+    if (!reduce && panel.animate) {
+      panel.animate([
+        { clipPath: insetOf(r), transform: "perspective(2000px) rotateY(-4.5deg)" },
+        { clipPath: "inset(0px 0px 0px 0px round 0px)", transform: "none" }
+      ], { duration: 760, easing: "cubic-bezier(.16,1,.3,1)" });
+      setTimeout(() => modal.classList.add("is-open"), 240);
+    } else modal.classList.add("is-open");
+    closeBtn.focus({ preventScroll: true });
+  }
+  function closeModal(after) {
+    if (modal.hidden || closing) return;
+    closing = true;
+    let finished = false;
+    const done = () => {
+      if (finished) return;
+      finished = true;
+      modal.hidden = true; modal.classList.remove("is-open"); html.classList.remove("modal-open");
+      [main, header, footer].forEach((el) => (el.inert = false));
+      closing = false;
+      if (after) after(); else lastCard?.focus({ preventScroll: true });
+    };
+    if (!reduce && panel.animate && lastCard && !after) {
+      const r = lastCard.getBoundingClientRect();
+      modal.classList.remove("is-open");
+      panel.animate([
+        { clipPath: "inset(0px 0px 0px 0px round 0px)", opacity: 1 },
+        { clipPath: insetOf(r), opacity: 0.2 }
+      ], { duration: 520, easing: "cubic-bezier(.7,0,.84,0)" }).onfinish = done;
+      setTimeout(done, 700);
+    } else done();
+  }
+  closeBtn.addEventListener("click", () => closeModal());
+  $("#m-go").addEventListener("click", (e) => {
+    e.preventDefault();
+    const interes = MODS[lastCard.dataset.id].title;
+    closeModal(() => goContact(interes));
+  });
+  modal.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { e.preventDefault(); closeModal(); return; }
+    if (e.key !== "Tab") return;
+    const f = $$("a[href], button:not([disabled])", modal).filter((el) => el.offsetParent !== null);
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  /* ---------- Aparición al bajar ---------- */
+  const reveals = $$("[data-reveal]");
+  if ("IntersectionObserver" in window && !reduce) {
+    html.classList.add("rv-on");
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    reveals.forEach((el) => io.observe(el));
+    addEventListener("beforeprint", () => reveals.forEach((el) => el.classList.add("is-in")));
+  } else reveals.forEach((el) => el.classList.add("is-in"));
+
+  /* ---------- Recorrido de una glosa ---------- */
+  const flow = $(".flow .pipe"), pasos = $$(".pipe-step", flow);
+  function abrirPaso(k, foco) {
+    pasos.forEach((b, i) => {
+      const on = i === k;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-expanded", String(on));
+      $("#" + b.getAttribute("aria-controls")).hidden = !on;
+    });
+    flow.style.setProperty("--at", String(k));
+    if (!foco) return;
+    pasos[k].focus({ preventScroll: true });
+    const r = pasos[k].getBoundingClientRect();
+    if (r.top < 80 || r.bottom > innerHeight) pasos[k].scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
+  pasos.forEach((b, i) => b.addEventListener("click", () => abrirPaso(i)));
+  $$(".fp-next", flow).forEach((b) => b.addEventListener("click", () => abrirPaso(Number(b.dataset.next), true)));
+  abrirPaso(0);
+
+  /* ---------- Cursor propio ---------- */
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !reduce) {
+    html.classList.add("has-cursor");
+    const ring = document.createElement("div"), dot = document.createElement("div");
+    ring.className = "cursor is-off"; ring.setAttribute("aria-hidden", "true"); ring.innerHTML = "<span>VER<br>DEMO</span>";
+    dot.className = "cursor-dot"; dot.setAttribute("aria-hidden", "true");
+    document.body.append(ring, dot);
+    let mx = -100, my = -100, rx = -100, ry = -100, on = false;
+    const follow = () => {
+      rx += (mx - rx) * 0.22; ry += (my - ry) * 0.22;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      if (on) requestAnimationFrame(follow);
+    };
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      if (!on) { on = true; rx = mx; ry = my; ring.classList.remove("is-off"); requestAnimationFrame(follow); }
+      const t = e.target;
+      const state = t.closest("input[type=text], input[type=email], textarea") ? "is-text"
+        : (t.closest(".card.is-active") && !dragging) ? "is-view"
+        : t.closest("a, button, [role=button], [role=tab], label, input[type=range]") ? "is-link" : "";
+      ring.className = "cursor" + (state ? " " + state : "");
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { on = false; ring.classList.add("is-off"); });
+  }
+
+  /* ---------- Calculadora ---------- */
+  const fmt = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+  const pesos = (n) => "$" + fmt.format(Math.round(n));
+  const cFact = $("#c-fact"), cFactR = $("#c-fact-r"), cGlo = $("#c-glo"), cPer = $("#c-per"), cRec = $("#c-rec");
+  const parseMoney = (s) => Number(String(s).replace(/[^\d]/g, "")) || 0;
+  const paint = (r) => r.style.setProperty("--p", ((r.value - r.min) / (r.max - r.min)) * 100 + "%");
+  function calcular() {
+    const fact = parseMoney(cFact.value), glo = Number(cGlo.value) / 100, per = Number(cPer.value) / 100, rec = Number(cRec.value) / 100;
+    const glosadoAno = fact * 12 * glo, pierde = glosadoAno * per, recuperable = pierde * rec, honorario = recuperable * 0.11 * 1.19;
+    $("#o-glo").textContent = pesos(glosadoAno);
+    $("#o-per").textContent = pesos(pierde);
+    $("#o-rec").textContent = pesos(recuperable);
+    $("#o-hon").textContent = "−" + pesos(honorario);
+    $("#o-net").textContent = pesos(recuperable - honorario);
+    $("#c-glo-o").textContent = String(cGlo.value).replace(".", ",") + " %";
+    $("#c-per-o").textContent = cPer.value + " %";
+    $("#c-rec-o").textContent = cRec.value + " %";
+    [cFactR, cGlo, cPer, cRec].forEach(paint);
+  }
+  cFact.addEventListener("input", () => {
+    const v = parseMoney(cFact.value);
+    cFact.value = v ? fmt.format(v) : "";
+    cFactR.value = String(Math.min(Number(cFactR.max), Math.max(Number(cFactR.min), v)));
+    calcular();
+  });
+  cFactR.addEventListener("input", () => { cFact.value = fmt.format(Number(cFactR.value)); calcular(); });
+  [cGlo, cPer, cRec].forEach((r) => r.addEventListener("input", calcular));
+  calcular();
+
+  /* ---------- Contacto ---------- */
+  const form = $("#form"), fInteres = $("#f-interes");
+  function goContact(interes) {
+    if (interes) fInteres.value = interes;
+    const target = $("#contacto");
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    setTimeout(() => $("#f-nombre").focus({ preventScroll: true }), reduce ? 0 : 600);
+  }
+  $$("a[data-interes]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); goContact(a.dataset.interes); }));
+
+  if (CONFIG.whatsapp) {
+    const wa = document.createElement("a");
+    wa.className = "btn btn-ghost";
+    wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hola, quiero agendar una demostración de Glosafy para mi clínica.")}`;
+    wa.target = "_blank"; wa.rel = "noopener";
+    wa.innerHTML = '<svg class="ico"><use href="#i-chat"/></svg>Escribir por WhatsApp';
+    $(".quick").prepend(wa);
+  }
+  if (CONFIG.agenda) { const ag = $("#q-agenda"); ag.href = CONFIG.agenda; ag.target = "_blank"; ag.rel = "noopener"; }
+
+  const rules = {
+    nombre: (v) => v.trim().length >= 2 || "Escriba su nombre.",
+    ips: (v) => v.trim().length >= 2 || "Escriba el nombre de la clínica u hospital.",
+    contacto: (v) => {
+      const s = v.trim();
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s)) return true;
+      if (s.replace(/[^\d]/g, "").length >= 7 && /^[\d\s+()-]+$/.test(s)) return true;
+      return "Escriba un correo válido o un número de WhatsApp.";
+    }
+  };
+  function check(name) {
+    const input = form.elements[name], res = rules[name](input.value), err = $("#e-" + name);
+    const ok = res === true;
+    input.setAttribute("aria-invalid", String(!ok));
+    err.textContent = ok ? "" : res;
+    return ok;
+  }
+  Object.keys(rules).forEach((n) => form.elements[n].addEventListener("blur", () => { if (form.elements[n].value) check(n); }));
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const results = Object.keys(rules).map(check);
+    if (results.includes(false)) { form.querySelector("[aria-invalid=true]").focus(); return; }
+    const d = Object.fromEntries(new FormData(form));
+    const asunto = `Demostración de Glosafy · ${d.ips.trim()}`;
+    const cuerpo = `Hola, equipo de Glosafy:\n\nQuiero agendar una demostración.\n\nNombre: ${d.nombre.trim()}\nClínica u hospital: ${d.ips.trim()}\nWhatsApp o correo: ${d.contacto.trim()}\nInterés: ${d.interes}\n\nGracias.`;
+    form.classList.add("is-sent");
+    location.href = `mailto:${CONFIG.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+  });
+})();
+</script>
 </body>
 </html>
